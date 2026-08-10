@@ -1,0 +1,2917 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>植播君 · 好公会 量得清</title>
+<meta name="theme-color" content="#2563EB" />
+<style>
+/* =====================================================
+   植播君 · 全局样式（Mobile-First 375-428px）
+   零外部字体，零图片依赖，Logo 内联 SVG
+   ===================================================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:#F8FAFC;color:#1E293B;font-size:15px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(64px + env(safe-area-inset-bottom,0));
+}
+a{color:#2563EB;text-decoration:none}
+
+/* ---------- 颜色变量 ---------- */
+:root{
+  --c-primary:#2563EB;
+  --c-primary-dim:#1D4ED8;
+  --c-accent:#F59E0B;
+  --c-bg:#F8FAFC;
+  --c-card:#FFFFFF;
+  --c-text:#1E293B;
+  --c-sub:#64748B;
+  --c-line:#E2E8F0;
+  --c-success:#10B981;
+  --c-danger:#EF4444;
+  --c-warn:#F59E0B;
+  --c-faint:#F1F5F9;
+}
+
+/* ---------- 布局骨架 ---------- */
+.page-wrap{min-height:100vh;padding:16px 16px 80px;max-width:460px;margin:0 auto}
+.card{background:var(--c-card);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.06);margin-bottom:14px}
+.card-title{font-size:15px;font-weight:600;margin-bottom:10px;color:var(--c-text)}
+.muted{color:var(--c-sub);font-size:13px}
+.divider{height:1px;background:var(--c-line);margin:14px 0}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1;min-width:0}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;line-height:18px}
+.badge-blue{background:rgba(37,99,235,.1);color:var(--c-primary)}
+.badge-orange{background:rgba(245,158,11,.12);color:#B45309}
+.badge-green{background:rgba(16,185,129,.1);color:#047857}
+.badge-red{background:rgba(239,68,68,.1);color:#B91C1C}
+.badge-gray{background:var(--c-faint);color:var(--c-sub)}
+
+/* ---------- 表单 ---------- */
+.field{margin-bottom:14px}
+.label{font-size:13px;color:var(--c-sub);margin-bottom:6px;display:block}
+.input, .select, .textarea{
+  width:100%;border:1px solid var(--c-line);background:#fff;border-radius:10px;
+  padding:12px 14px;font-size:15px;color:var(--c-text);outline:none;
+  transition:border-color .15s, box-shadow .15s;
+  -webkit-appearance:none;appearance:none;
+}
+.input:focus,.select:focus,.textarea:focus{
+  border-color:var(--c-primary);
+  box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+.input.err{border-color:var(--c-danger);background:rgba(239,68,68,.03)}
+.err-text{color:var(--c-danger);font-size:12px;margin-top:4px}
+
+/* ---------- 按钮 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border-radius:10px;padding:12px 16px;font-size:15px;font-weight:500;
+  border:0;cursor:pointer;transition:background .15s, opacity .15s, transform .05s;
+  white-space:nowrap;user-select:none;
+}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--c-primary);color:#fff;width:100%}
+.btn-primary:active:not(:disabled){background:var(--c-primary-dim)}
+.btn-accent{background:var(--c-accent);color:#fff;width:100%}
+.btn-ghost{background:transparent;color:var(--c-sub);padding:6px 10px;font-size:13px;font-weight:400}
+.btn-outline{background:#fff;border:1px solid var(--c-line);color:var(--c-text);padding:10px 14px;font-size:14px}
+.btn-outline:active{background:var(--c-faint)}
+.btn-danger{background:#fff;border:1px solid rgba(239,68,68,.2);color:var(--c-danger);padding:10px 14px;font-size:14px;width:100%}
+.btn-link{background:none;border:0;color:var(--c-primary);padding:6px 0;font-size:14px;cursor:pointer}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ---------- 底部导航 ---------- */
+.tabbar{
+  position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--c-line);
+  padding-bottom:env(safe-area-inset-bottom,0);z-index:40;
+  box-shadow:0 -1px 3px rgba(15,23,42,.04);
+}
+.tabbar-inner{display:grid;max-width:460px;margin:0 auto}
+.tabbar-inner.cols-3{grid-template-columns:repeat(3,1fr)}
+.tabbar-inner.cols-4{grid-template-columns:repeat(4,1fr)}
+.tab{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:8px 4px 6px;font-size:11px;color:var(--c-sub);cursor:pointer;gap:2px;
+  border:0;background:transparent;
+}
+.tab .ic{font-size:20px;line-height:1}
+.tab.active{color:var(--c-primary);font-weight:600}
+.tab.active .ic{filter:drop-shadow(0 1px 1px rgba(37,99,235,.25))}
+
+/* ---------- Modal ---------- */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(15,23,42,.45);
+  display:flex;align-items:center;justify-content:center;z-index:90;padding:24px;
+}
+.modal{
+  background:#fff;border-radius:16px;max-width:420px;width:100%;
+  padding:20px;box-shadow:0 10px 40px rgba(15,23,42,.2);max-height:86vh;overflow:auto;
+}
+.modal-title{font-size:17px;font-weight:600;margin-bottom:10px}
+.modal-desc{font-size:14px;color:var(--c-text);margin-bottom:18px;line-height:1.6}
+.modal-actions{display:flex;gap:10px;margin-top:16px}
+.modal-actions .btn-outline{flex:1}
+.modal-actions .btn-primary{flex:1}
+
+/* ---------- Toast ---------- */
+.toast-wrap{
+  position:fixed;top:0;left:0;right:0;padding:14px 16px 0;z-index:100;
+  display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;
+}
+.toast{
+  background:rgba(15,23,42,.88);color:#fff;padding:10px 16px;border-radius:999px;
+  font-size:13px;max-width:90%;box-shadow:0 4px 12px rgba(15,23,42,.25);
+  animation:toastIn .2s ease, toastOut .3s ease 2.7s forwards;
+}
+.toast.success{background:#047857}
+.toast.error{background:#B91C1C}
+@keyframes toastIn{from{transform:translateY(-10px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes toastOut{to{transform:translateY(-8px);opacity:0}}
+
+/* ---------- 登录页 ---------- */
+.brand-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 0 20px}
+.brand-logo{width:88px;height:88px;margin-bottom:14px}
+.brand-name{font-size:26px;font-weight:700;letter-spacing:2px}
+.brand-s1{font-size:16px;color:var(--c-text);margin-top:2px;font-weight:500}
+.brand-s2{font-size:12px;color:var(--c-sub);margin-top:4px}
+.login-card{padding:22px 20px}
+.switch-tip{text-align:center;margin-top:14px;font-size:13px;color:var(--c-sub)}
+
+.id-display{
+  text-align:center;padding:28px 16px;border:2px dashed var(--c-line);border-radius:12px;
+  background:linear-gradient(180deg, rgba(37,99,235,.02), transparent);margin-bottom:14px;
+}
+.id-display .bigid{font-size:32px;font-weight:700;letter-spacing:4px;color:var(--c-primary);margin-bottom:6px;user-select:all}
+.id-display .tip{font-size:13px;color:var(--c-sub);line-height:1.6}
+
+/* ---------- 公会页 ---------- */
+.guild-header{margin-bottom:14px}
+.gh-name{font-size:20px;font-weight:700}
+.gh-id{font-size:12px;color:var(--c-sub);margin-top:2px;letter-spacing:1px}
+.gh-meta{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+
+.frozen-bar{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);color:#92400E;
+  padding:10px 12px;border-radius:10px;font-size:13px;margin-bottom:14px}
+
+.event-banner{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;
+  border-radius:12px;background:rgba(37,99,235,.05);border:1px solid rgba(37,99,235,.12);margin-bottom:10px;
+}
+.event-banner .t{font-size:13px;color:var(--c-text);font-weight:500}
+.event-banner .s{font-size:12px;color:var(--c-sub);margin-top:2px}
+.event-banner .btn-outline{padding:6px 12px;font-size:12px;flex-shrink:0}
+
+.entry-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.entry-card{
+  background:#fff;border:1px solid var(--c-line);border-radius:14px;padding:20px 14px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;
+  transition:transform .08s, border-color .15s, box-shadow .15s;
+}
+.entry-card:active{transform:scale(.98)}
+.entry-card:hover{border-color:rgba(37,99,235,.25);box-shadow:0 2px 8px rgba(37,99,235,.06)}
+.entry-card .ic{font-size:28px;line-height:1}
+.entry-card.score .ic{color:var(--c-primary)}
+.entry-card.dash .ic{color:var(--c-accent)}
+.entry-card .t{font-size:15px;font-weight:600}
+.entry-card .s{font-size:12px;color:var(--c-sub)}
+
+.quick-actions{display:flex;flex-direction:column;gap:10px}
+.account-row{
+  display:flex;justify-content:center;align-items:center;gap:12px;padding-top:8px;
+  border-top:1px dashed var(--c-line);margin-top:8px;
+}
+.account-row span{font-size:12px;color:#94A3B8;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.account-row span:hover{color:var(--c-sub)}
+
+.progress{
+  background:var(--c-faint);height:10px;border-radius:999px;overflow:hidden;margin:6px 0;display:flex;
+}
+.progress .for{background:var(--c-primary);height:100%;transition:width .3s}
+.progress .against{background:var(--c-danger);height:100%;transition:width .3s}
+
+.user-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:4px 0}
+.avatar{
+  width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg, #DBEAFE,#BFDBFE);
+  display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--c-primary);font-weight:700;
+  flex-shrink:0;
+}
+.user-head .nm{font-size:17px;font-weight:600}
+.user-head .id{font-size:12px;color:var(--c-sub);letter-spacing:1px}
+
+.placeholder{
+  padding:60px 20px;text-align:center;color:var(--c-sub);
+}
+.placeholder .ic{font-size:52px;margin-bottom:12px;opacity:.5}
+.placeholder .t{font-size:16px;font-weight:600;color:var(--c-text);margin-bottom:6px}
+.placeholder .s{font-size:13px;line-height:1.7}
+
+/* ---------- 骨架屏 ---------- */
+.skeleton{
+  background:linear-gradient(90deg, var(--c-faint) 0%, #fff 50%, var(--c-faint) 100%);
+  background-size:200% 100%;animation:sk 1.4s linear infinite;border-radius:8px;
+}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* ---------- 公用间距 ---------- */
+.mt8{margin-top:8px}.mt10{margin-top:10px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+.mb0{margin-bottom:0}.mb8{margin-bottom:8px}
+.text-center{text-align:center}.text-right{text-align:right}
+.w-full{width:100%}
+.gap6{gap:6px}.gap8{gap:8px}
+
+/* ---------- 公益声明弹窗排版 ---------- */
+.gongyi{
+  background:linear-gradient(180deg, rgba(16,185,129,.05), transparent);
+  padding:16px;border-radius:12px;border-left:3px solid var(--c-success);font-size:14px;line-height:1.9;color:#0F172A;
+}
+.gongyi b{color:#047857}
+
+/* ---------- 打分页 ---------- */
+.eval-item{padding:8px 0;border-bottom:1px solid var(--c-faint)}
+.eval-item:last-child{border-bottom:0}
+.eval-label{font-size:13px;color:var(--c-text);margin-bottom:4px}
+.stars{font-size:22px;line-height:1;cursor:pointer;user-select:none}
+.stars .star{margin-right:2px;transition:transform .08s}
+.stars .star:active{transform:scale(1.2)}
+.stars .star-on{color:#F59E0B}
+.stars .star-off{color:#CBD5E1}
+
+/* ---------- 看板页 ---------- */
+.guild-switcher{
+  display:flex;align-items:center;gap:8px;padding:10px 14px;
+  background:#fff;border-radius:12px;margin-bottom:14px;
+  border:1px solid var(--c-line);overflow-x:auto;
+}
+.guild-switcher .sw-item{
+  padding:4px 12px;border-radius:999px;font-size:13px;white-space:nowrap;
+  cursor:pointer;border:1px solid var(--c-line);background:#fff;color:var(--c-sub);
+}
+.guild-switcher .sw-item.active{background:var(--c-primary);color:#fff;border-color:var(--c-primary)}
+.guild-switcher .sw-item.current{border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.06);color:#047857}
+.guild-switcher .sw-item.current.active{background:#047857;color:#fff}
+
+.dash-tabs{display:flex;gap:0;margin-bottom:14px;background:#fff;border-radius:12px;border:1px solid var(--c-line);overflow:hidden}
+.dash-tab{flex:1;padding:10px 0;text-align:center;font-size:13px;cursor:pointer;color:var(--c-sub);border-bottom:2px solid transparent}
+.dash-tab.active{color:var(--c-primary);border-bottom-color:var(--c-primary);font-weight:600}
+
+.chart-box{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid var(--c-line)}
+.chart-box .cb-title{font-size:14px;font-weight:600;margin-bottom:8px}
+.chart-box .cb-sub{font-size:12px;color:var(--c-sub);margin-bottom:8px}
+
+.period-list{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.period-item{padding:6px 14px;border-radius:8px;font-size:13px;white-space:nowrap;cursor:pointer;border:1px solid var(--c-line);background:#fff}
+.period-item.active{background:var(--c-primary);color:#fff;border-color:var(--c-primary)}
+.period-item.locked{color:var(--c-sub)}
+
+/* ---------- 管理页 ---------- */
+.mgmt-section{margin-bottom:14px}
+.member-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--c-faint)}
+.member-row:last-child{border-bottom:0}
+.member-row .mr-avatar{
+  width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#DBEAFE,#BFDBFE);
+  display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--c-primary);font-weight:700;
+}
+.member-row .mr-name{font-size:14px;font-weight:500}
+.member-row .mr-id{font-size:12px;color:var(--c-sub)}
+.member-row .mr-badge{margin-left:auto}
+</style>
+
+<!-- Vue 3 (Global build) -->
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<!-- Vue Router 4 (Global build) -->
+<script src="https://unpkg.com/vue-router@4/dist/vue-router.global.prod.js"></script>
+<!-- Supabase JS SDK v2 (iife global) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =========================================================
+   植播君 · 全部前端逻辑（单文件，Vue3 + VueRouter4 + Supabase v2）
+   验收点 1：登录/注册 + 公会3场景 + 路由骨架 + 底部导航
+   ========================================================= */
+
+const { createApp, ref, reactive, computed, onMounted, onBeforeUnmount, watch, nextTick, defineComponent, h } = Vue;
+const { createRouter, createWebHashHistory, useRouter, useRoute, RouterView, RouterLink, NavigationFailureType } = VueRouter;
+
+// ================== 常量配置（请按项目实际值检查）==================
+const SUPABASE_URL = "https://nfrywmzignqrooftuaol.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5mcnl3bXppZ25xcm9vZnR1YW9sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYwMDY1MDIsImV4cCI6MjEwMTU4MjUwMn0.jBnyywcLK4EADNN-cZqiPi7RZ5HJb6-x66W3y5Pyuuo";
+const GLOBAL_SALT = "zhibojun_v1_ye_protect_seedlings_2026"; // 与 profiles.password_hash 口径一致：SHA256(GLOBAL_SALT + profile_id + raw_pwd)
+const ID_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";      // 8位ID，去除 0/O/1/I/L
+const LS_PROFILE_ID = "zbj_profile_id";
+const LS_TOKEN = "zbj_token";
+const LS_TOKEN_EXP = "zbj_token_exp";
+const LS_NICKNAME = "zbj_nickname";
+
+// Edge Function URL（sign-auth-token 函数的公开端点，会在下方自动拼）
+const EDGE_SIGN_URL = `${SUPABASE_URL}/functions/v1/sign-auth-token`;
+
+// ================== 工具函数 ==================
+function genId() {
+  const arr = new Uint8Array(8);
+  crypto.getRandomValues(arr);
+  let s = "";
+  for (let i = 0; i < 8; i++) s += ID_CHARS[arr[i] % ID_CHARS.length];
+  return s;
+}
+
+async function sha256Hex(str) {
+  const buf = new TextEncoder().encode(str);
+  const digest = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(digest))
+    .map(b => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function fmtCountdown(expiresAt) {
+  // expiresAt: ISO string / Date
+  const ms = new Date(expiresAt).getTime() - Date.now();
+  if (ms <= 0) return "已超时";
+  const d = Math.floor(ms / 86400000);
+  const h = Math.floor((ms % 86400000) / 3600000);
+  const m = Math.floor((ms % 3600000) / 60000);
+  if (d > 0) return `剩余 ${d} 天 ${h} 小时`;
+  if (h > 0) return `剩余 ${h} 小时 ${m} 分`;
+  return `剩余 ${Math.max(1, m)} 分`;
+}
+
+function sanitizeFileName(s) {
+  return (s || "").replace(/[\\\/:*?"<>|]/g, "").trim() || "公会";
+}
+
+// ================== Supabase 客户端初始化 ==================
+let _supabase = null;
+function getSupabase() {
+  if (_supabase) return _supabase;
+  _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    global: {
+      headers: { "X-Client-Info": "zhibojun-web" },
+      // 关键：用自定义 fetch 注入我们的 JWT（含 profile_id claim）
+      // 用 Headers API 追加，保留 supabase-js 自动设置的 apikey 头
+      fetch: (url, options = {}) => {
+        const h = new Headers(options.headers);
+        const token = localStorage.getItem(LS_TOKEN);
+        if (token) h.set("Authorization", `Bearer ${token}`);
+        options.headers = h;
+        return fetch(url, options);
+      },
+    },
+  });
+  return _supabase;
+}
+
+// ================== 全局状态（通过 provide/inject 或 window 暴露）==================
+const ZB = window.__ZBJ__ = reactive({
+  profileId: localStorage.getItem(LS_PROFILE_ID) || "",
+  nickname: localStorage.getItem(LS_NICKNAME) || "",
+  token: localStorage.getItem(LS_TOKEN) || "",
+  tokenExp: Number(localStorage.getItem(LS_TOKEN_EXP) || "0"),
+  toasts: [],
+  guildsMembership: {}, // 已入会信息缓存
+  isCreator: false,
+  // 登录态标志
+  get isLoggedIn() {
+    return !!this.profileId && !!this.token && this.tokenExp * 1000 > Date.now();
+  },
+});
+
+function showToast(msg, type = "") {
+  const id = Math.random().toString(36).slice(2);
+  ZB.toasts.push({ id, msg, type });
+  setTimeout(() => {
+    const i = ZB.toasts.findIndex(t => t.id === id);
+    if (i >= 0) ZB.toasts.splice(i, 1);
+  }, 3000);
+}
+
+async function loginSet(token, expUnix, profileId, nickname) {
+  ZB.token = token; ZB.tokenExp = expUnix; ZB.profileId = profileId; ZB.nickname = nickname || "";
+  localStorage.setItem(LS_PROFILE_ID, profileId);
+  localStorage.setItem(LS_TOKEN, token);
+  localStorage.setItem(LS_TOKEN_EXP, String(expUnix));
+  if (nickname) localStorage.setItem(LS_NICKNAME, nickname);
+  // JWT 已通过 getSupabase() 的自定义 fetch 自动注入 Authorization 头，无需 auth.setSession
+  // 立即检查 isCreator 状态，确保任意页面都能正确显示管理入口
+  fetchIsCreator();
+}
+
+async function fetchIsCreator() {
+  if (!ZB.profileId || !ZB.token) { ZB.isCreator = false; return; }
+  try {
+    const sb = getSupabase();
+    // Step 1: 查 active 公会 membership（不 JOIN guilds，避免 RLS 跨表歧义）
+    const { data: mem } = await sb
+      .from("memberships")
+      .select("guild_id")
+      .eq("profile_id", ZB.profileId)
+      .eq("status", "active")
+      .maybeSingle();
+    if (mem && mem.guild_id) {
+      // Step 2: 用 RPC 取公会创建者（SECURITY DEFINER，绕过 RLS）
+      const { data: cr } = await sb.rpc("get_guild_creator", { p_guild_id: mem.guild_id });
+      ZB.isCreator = !!(cr && cr.length > 0 && cr[0].created_by === ZB.profileId);
+    } else {
+      ZB.isCreator = false;
+    }
+  } catch (_) {
+    ZB.isCreator = false;
+  }
+}
+
+function logoutClear() {
+  ZB.token = ""; ZB.tokenExp = 0; ZB.profileId = ""; ZB.nickname = ""; ZB.guildsMembership = {}; ZB.isCreator = false;
+  localStorage.removeItem(LS_PROFILE_ID);
+  localStorage.removeItem(LS_TOKEN);
+  localStorage.removeItem(LS_TOKEN_EXP);
+  localStorage.removeItem(LS_NICKNAME);
+}
+
+// 恢复已存 session（JWT 已通过 getSupabase() 自定义 fetch 自动注入，无需 setSession）
+if (ZB.token && ZB.profileId && ZB.tokenExp * 1000 <= Date.now()) {
+  logoutClear(); // token 已过期，清掉
+} else if (ZB.token && ZB.profileId) {
+  // 有有效 session，检查 isCreator 状态
+  fetchIsCreator();
+}
+
+// ================== 通用组件 ==================
+
+// 关于植播君 弹窗（复用在登录页和公会页）
+const AboutModal = {
+  props: { show: Boolean },
+  emits: ["close"],
+  template: `
+  <div v-if="show" class="modal-mask" @click.self="$emit('close')">
+    <div class="modal">
+      <div class="modal-title">关于植播君</div>
+      <div class="gongyi">
+        <b>这是一个公益项目</b><br>
+        不收取费用 · 不接受捐赠 · 不产生盈利<br>
+        旨为广大主播朋友提供一把量化公会服务质量的尺子。<br><br>
+        作者：ye✌ · 愿每一份付出都被看见
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" @click="$emit('close')">知道啦</button>
+      </div>
+    </div>
+  </div>
+  `,
+};
+
+// 确认弹窗
+const ConfirmModal = {
+  props: { show: Boolean, title: String, desc: String, okText: { type: String, default: "确认" }, cancelText: { type: String, default: "取消" }, dangerOk: Boolean },
+  emits: ["close", "ok"],
+  template: `
+  <div v-if="show" class="modal-mask" @click.self="$emit('close')">
+    <div class="modal">
+      <div class="modal-title">{{ title || '确认操作' }}</div>
+      <div class="modal-desc" v-html="desc || ''"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" @click="$emit('close')">{{ cancelText }}</button>
+        <button class="btn" :class="dangerOk ? 'btn-danger' : 'btn-primary'" @click="$emit('ok')">{{ okText }}</button>
+      </div>
+    </div>
+  </div>
+  `,
+};
+
+// 底部导航（条件显示第4个"管理"标签）
+const TabBar = defineComponent({
+  setup() {
+    const router = useRouter();
+    const route = useRoute();
+    const tabs = computed(() => {
+      const base = [
+        { path: "/guild", label: "公会", ic: "🏠" },
+        { path: "/evaluate", label: "打分", ic: "✏️" },
+        { path: "/dashboard", label: "看板", ic: "📊" },
+      ];
+      if (ZB.isCreator) {
+        base.push({ path: "/manage", label: "管理", ic: "⚙️" });
+      }
+      return base;
+    });
+    const cols = computed(() => tabs.value.length);
+    const isActive = (p) => route.path === p;
+    const go = (p) => { if (route.path !== p) router.push(p); };
+    return { tabs, cols, isActive, go };
+  },
+  template: `
+  <div class="tabbar">
+    <div class="tabbar-inner" :class="'cols-' + cols">
+      <button v-for="t in tabs" :key="t.path" class="tab" :class="{active: isActive(t.path)}" @click="go(t.path)">
+        <span class="ic">{{ t.ic }}</span>
+        <span>{{ t.label }}</span>
+      </button>
+    </div>
+  </div>
+  `,
+});
+
+// ================== 登录 / 注册页 ==================
+const LoginPage = defineComponent({
+  components: { AboutModal, ConfirmModal },
+  setup() {
+    const router = useRouter();
+    const mode = ref("login"); // login | register | regSuccess
+    const loading = ref(false);
+    const showAbout = ref(false);
+    // 登录
+    const loginId = ref("");
+    const loginPwd = ref("");
+    const loginErr = ref("");
+    // 注册
+    const regNick = ref("");
+    const regPwd = ref("");
+    const regPwd2 = ref("");
+    const regErr = ref("");
+    // 成功态ID
+    const newId = ref("");
+
+    async function doLogin() {
+      loginErr.value = "";
+      const id = loginId.value.trim().toUpperCase();
+      const pwd = loginPwd.value;
+      if (!id) { loginErr.value = "请输入主播ID"; return; }
+      if (!/^[A-Z2-9]{8}$/.test(id)) { loginErr.value = "主播ID为8位字母数字（不含0O1IL）"; return; }
+      if (!pwd) { loginErr.value = "请输入密码"; return; }
+      loading.value = true;
+      try {
+        const hash = await sha256Hex(GLOBAL_SALT + id + pwd);
+        const sb = getSupabase();
+        // 第一步：用 anon 查 id + hash（这里 RLS 允许读所有 profiles，故可走）
+        const { data: rows, error } = await sb.from("profiles")
+          .select("id, password_hash, nickname")
+          .eq("id", id);
+        if (error) throw error;
+        const row = rows && rows[0];
+        if (!row) { loginErr.value = "ID不存在，请先注册"; loading.value = false; return; }
+        if (row.password_hash !== hash) { loginErr.value = "密码错误"; loading.value = false; return; }
+
+        // 第二步：调 Edge Function 签发 JWT
+        let tries = 0;
+        let resp;
+        while (tries < 2) {
+          resp = await fetch(EDGE_SIGN_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_ANON_KEY,
+              "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+            },
+            body: JSON.stringify({ profile_id: id, password_hash: hash }),
+          });
+          if (resp.status === 404) {
+            // 函数还没部署，回退：告知用户需先部署
+            loading.value = false;
+            loginErr.value = "系统尚未部署完成：请先按文档部署 Edge Function「sign-auth-token」";
+            return;
+          }
+          if (resp.status === 500) {
+            // 部署了但可能冷启动失败，重试一次
+            tries++; await sleep(800); continue;
+          }
+          break;
+        }
+        const json = await resp.json().catch(() => ({}));
+        if (!resp.ok || !json.token) {
+          loginErr.value = (json && json.error) || "登录失败，请稍后重试";
+          loading.value = false; return;
+        }
+
+        await loginSet(json.token, json.exp, id, json.nickname || row.nickname || "");
+        showToast("登录成功", "success");
+        router.replace("/guild");
+      } catch (e) {
+        console.error(e);
+        loginErr.value = "网络错误：" + (e.message || String(e));
+      } finally {
+        loading.value = false;
+      }
+    }
+
+    async function doRegister() {
+      regErr.value = "";
+      const nick = regNick.value.trim();
+      const p1 = regPwd.value; const p2 = regPwd2.value;
+      if (!nick) { regErr.value = "请输入昵称"; return; }
+      if (nick.length > 24) { regErr.value = "昵称不超过24字符"; return; }
+      if (!p1 || p1.length < 6) { regErr.value = "密码至少6位"; return; }
+      if (p1 !== p2) { regErr.value = "两次密码输入不一致"; return; }
+
+      loading.value = true;
+      try {
+        const sb = getSupabase();
+        // 先做一次连通性探测：profiles 表是否可访问
+        const probe = await sb.from("profiles").select("id", { count: "exact", head: true }).limit(0);
+        if (probe.error) {
+          throw new Error("数据库未就绪：" + probe.error.message + "（请先在 Supabase SQL Editor 执行 setup.sql）");
+        }
+
+        // 生成8位ID，去重，最多重试5次
+        let id = "";
+        let lastErr = null;
+        for (let i = 0; i < 5; i++) {
+          id = genId();
+          const r = await sb.from("profiles").select("*", { count: "exact", head: true }).eq("id", id);
+          if (r.error) { lastErr = r.error; id = ""; continue; }
+          if ((r.count ?? 0) === 0) break;
+          id = "";
+        }
+        if (!id) {
+          throw new Error(lastErr ? ("查询失败：" + lastErr.message) : "ID生成失败，请重试");
+        }
+
+        const hash = await sha256Hex(GLOBAL_SALT + id + p1);
+        const ins = await sb.from("profiles").insert({ id, nickname: nick, password_hash: hash });
+        if (ins.error) throw ins.error;
+
+        // 注册成功：不自动登录，先展示ID
+        newId.value = id;
+        mode.value = "regSuccess";
+      } catch (e) {
+        console.error(e);
+        regErr.value = "注册失败：" + (e.message || String(e));
+      } finally {
+        loading.value = false;
+      }
+    }
+
+    async function goUse() {
+      // 已保存，直接用新ID登录（密码用刚填的 regPwd）
+      loginId.value = newId.value;
+      loginPwd.value = regPwd.value;
+      mode.value = "login";
+      await nextTick();
+      doLogin();
+    }
+
+    return {
+      mode, loading, showAbout,
+      loginId, loginPwd, loginErr,
+      regNick, regPwd, regPwd2, regErr,
+      newId,
+      doLogin, doRegister, goUse,
+    };
+  },
+  template: `
+  <div class="page-wrap">
+    <!-- 品牌头 -->
+    <div class="brand-wrap">
+      <!-- 植播君 Logo：使用外部 SVG 文件（296KB 矢量图，保持清晰度） -->
+      <img class="brand-logo" src="图片/植播君的logo.svg" alt="植播君 Logo"/>
+      <div class="brand-name">植播君</div>
+      <div class="brand-s1">好公会，量得清</div>
+      <div class="brand-s2">为每一份成长护航</div>
+      <button class="btn btn-ghost mt10" @click="showAbout = true">关于植播君 📖</button>
+    </div>
+
+    <!-- 登录表单 -->
+    <div class="card login-card" v-if="mode === 'login'">
+      <div class="field">
+        <label class="label">主播 ID</label>
+        <input class="input" :class="{err: loginErr}" v-model="loginId" @input="loginErr=''" placeholder="请输入8位主播ID" />
+      </div>
+      <div class="field">
+        <label class="label">密码</label>
+        <input class="input" type="password" :class="{err: loginErr}" v-model="loginPwd" @input="loginErr=''" @keyup.enter="doLogin" placeholder="请输入密码" />
+        <div class="err-text" v-if="loginErr">{{ loginErr }}</div>
+      </div>
+      <button class="btn btn-primary" :disabled="loading" @click="doLogin">
+        {{ loading ? '登录中...' : '登录' }}
+      </button>
+      <div class="switch-tip">
+        没有账号？
+        <button class="btn-link" @click="mode='register'; loginErr=''">立即注册</button>
+      </div>
+    </div>
+
+    <!-- 注册表单 -->
+    <div class="card login-card" v-if="mode === 'register'">
+      <div class="muted" style="margin-bottom:14px">注册后系统将自动生成专属主播ID，请务必牢记。</div>
+      <div class="field">
+        <label class="label">昵称</label>
+        <input class="input" :class="{err: regErr}" v-model="regNick" @input="regErr=''" placeholder="建议填直播名或工作群备注，可修改" />
+      </div>
+      <div class="field">
+        <label class="label">密码（至少6位）</label>
+        <input class="input" type="password" :class="{err: regErr}" v-model="regPwd" @input="regErr=''" placeholder="请牢记此密码" />
+      </div>
+      <div class="field">
+        <label class="label">确认密码</label>
+        <input class="input" type="password" :class="{err: regErr}" v-model="regPwd2" @keyup.enter="doRegister" @input="regErr=''" placeholder="再次输入密码" />
+        <div class="err-text" v-if="regErr">{{ regErr }}</div>
+      </div>
+      <button class="btn btn-primary" :disabled="loading" @click="doRegister">
+        {{ loading ? '注册中...' : '注册并进入' }}
+      </button>
+      <div class="switch-tip">
+        已有账号？
+        <button class="btn-link" @click="mode='login'; regErr=''">去登录</button>
+      </div>
+    </div>
+
+    <!-- 注册成功展示ID -->
+    <div class="card login-card" v-if="mode === 'regSuccess'">
+      <div class="id-display">
+        <div class="bigid">{{ newId }}</div>
+        <div class="tip">
+          这是你的专属主播 ID<br>
+          <b style="color:#B91C1C">请务必牢记或截图保存</b>，用于登录。<br>
+          遗忘后无法找回。
+        </div>
+      </div>
+      <button class="btn btn-primary" @click="goUse">我已保存，进入应用</button>
+    </div>
+
+    <about-modal :show="showAbout" @close="showAbout = false"></about-modal>
+  </div>
+  `,
+});
+
+// ================== 公会页（3场景）==================
+const GuildPage = defineComponent({
+  components: { AboutModal, ConfirmModal, TabBar },
+  setup() {
+    const router = useRouter();
+    const route = useRoute();
+
+    const loading = ref(true);
+    // 当前用户的公会场景：A=无公会, B=申请中, C=已入会
+    const scene = ref("A");
+    // 公会基础信息
+    const guild = reactive({ id: "", name: "", status: "", created_by: "", memberCount: 0 });
+    // 申请中
+    const applyReq = reactive({ id: "", guild_id: "", guild_name: "", votes_for: 0, votes_against: 0, expires_at: "", status: "pending", active_member_count: 0 });
+    // 待决议横幅（入会+踢人投票）
+    const pendingEvents = reactive({ join: [], kick: [] });
+    // 弹窗
+    const showAbout = ref(false);
+    const showLogout = ref(false);
+    const showLeave = ref(false);
+    const showCreate = ref(false);
+    const showVoteJoin = ref(false);
+    const showVoteKick = ref(false);
+    const curJoinEv = ref(null);
+    const curKickEv = ref(null);
+    // 入会投票详情里的已投票标记
+    const joinVoted = ref(false);
+    const kickVoted = ref(false);
+    // 创建公会表单
+    const newGuildName = ref("");
+    const creatingGuild = ref(false);
+    // 输入中的公会ID
+    const inputGuildId = ref("");
+    const inputGuildIdErr = ref("");
+    const joiningGuild = ref(false);
+    // 投票加载态
+    const voting = ref(false);
+    // 成员列表（用于踢人入口）
+    const guildMembers = ref([]);
+    const showKick = ref(false);
+    const kickTarget = ref(null);
+    const kicking = ref(false);
+    // 昵称改名
+    const showNick = ref(false);
+    const newNick = ref("");
+    const savingNick = ref(false);
+
+    // 登录态注入给 TabBar（是否创建者）
+    watch(() => [scene.value, guild.created_by, ZB.profileId], () => {
+      ZB.isCreator = scene.value === "C" && guild.created_by === ZB.profileId;
+    }, { immediate: true });
+
+    // 轮询刷新
+    let timer = null;
+    onMounted(() => {
+      refreshAll();
+      // 每 8 秒刷新：状态横幅 + 场景 B 申请进度
+      timer = setInterval(() => {
+        if (scene.value === "B" || scene.value === "C") refreshPendingEvents();
+      }, 8000);
+    });
+    onBeforeUnmount(() => { if (timer) clearInterval(timer); });
+
+    // ===== 加载数据 =====
+    async function refreshAll() {
+      loading.value = true;
+      try {
+        const sb = getSupabase();
+        const pid = ZB.profileId;
+
+        // 1. 查 memberships（本人全部，不 JOIN guilds，避免 RLS 跨表歧义）
+        const { data: mems, error: e1 } = await sb
+          .from("memberships")
+          .select("guild_id, status, joined_at")
+          .eq("profile_id", pid);
+        if (e1) throw e1;
+        const active = (mems || []).find(m => m.status === "active");
+        if (active) {
+          scene.value = "C";
+          guild.id = active.guild_id;
+          // 用 RPC 取公会信息（SECURITY DEFINER，绕过 RLS）
+          try {
+            const { data: cr } = await sb.rpc("get_guild_creator", { p_guild_id: guild.id });
+            if (cr && cr.length > 0) {
+              guild.name = cr[0].guild_name || "";
+              guild.created_by = cr[0].created_by || "";
+            }
+          } catch (_) {}
+          if (!guild.name) guild.name = guild.id;
+          if (!guild.status) guild.status = "active";
+          await refreshMemberCount();
+          await refreshPendingEvents();
+          await refreshGuildMembers();
+          loading.value = false; return;
+        }
+
+        // 2. 无在籍公会，查有没有 pending 申请（不 JOIN guilds，避免 RLS 跨表歧义）
+        const { data: reqs, error: e2 } = await sb
+          .from("join_requests")
+          .select("id, guild_id, status, votes_for, votes_against, expires_at")
+          .eq("applicant_id", pid)
+          .order("created_at", { ascending: false })
+          .limit(3);
+        if (e2) throw e2;
+        const pend = (reqs || []).find(r => r.status === "pending" || (r.status !== "approved" && r.status !== "rejected" && new Date(r.expires_at) > new Date()));
+        // 若是 rejected 但过期：视为A
+        // 若是 expired：视为A
+        if (pend && pend.status === "pending") {
+          // 算 active 人数（用于 26% 百分比展示）——用 RPC 绕过 RLS
+          const { data: mc2, error: ec } = await sb
+            .rpc("get_guild_active_member_count", { p_guild_id: pend.guild_id });
+          const count = mc2 || 0;
+          applyReq.id = pend.id;
+          applyReq.guild_id = pend.guild_id;
+          // 用 RPC 取公会名称
+          try {
+            const { data: cr } = await sb.rpc("get_guild_creator", { p_guild_id: pend.guild_id });
+            if (cr && cr.length > 0) {
+              applyReq.guild_name = cr[0].guild_name || pend.guild_id;
+            } else {
+              applyReq.guild_name = pend.guild_id;
+            }
+          } catch (_) {
+            applyReq.guild_name = pend.guild_id;
+          }
+          applyReq.votes_for = pend.votes_for || 0;
+          applyReq.votes_against = pend.votes_against || 0;
+          applyReq.expires_at = pend.expires_at;
+          applyReq.status = pend.status;
+          applyReq.active_member_count = count || 0;
+          scene.value = "B";
+          loading.value = false; return;
+        }
+
+        // 3. 否则场景A（无公会）
+        scene.value = "A";
+      } catch (e) {
+        console.error(e); showToast("加载失败: " + (e.message || String(e)), "error");
+      } finally {
+        loading.value = false;
+      }
+    }
+
+    async function refreshMemberCount() {
+      const sb = getSupabase();
+      const { data: mc3, error } = await sb
+        .rpc("get_guild_active_member_count", { p_guild_id: guild.id });
+      if (!error) guild.memberCount = mc3 || 0;
+    }
+
+    async function refreshPendingEvents() {
+      if (!guild.id) return;
+      const sb = getSupabase();
+      // 入会待决事件（不 JOIN profiles，改用单独查询）
+      const { data: jrs, error: e1 } = await sb
+        .from("join_requests")
+        .select("id, applicant_id, votes_for, votes_against, expires_at, created_at, status")
+        .eq("guild_id", guild.id)
+        .eq("status", "pending")
+        .order("created_at", { ascending: false })
+        .limit(5);
+      if (!e1) {
+        // 获取申请人昵称
+        const jrsWithName = [];
+        for (const jr of (jrs || [])) {
+          let nickname = jr.applicant_id;
+          try {
+            const { data: prof } = await sb
+              .from("profiles")
+              .select("nickname")
+              .eq("id", jr.applicant_id)
+              .maybeSingle();
+            if (prof && prof.nickname) nickname = prof.nickname;
+          } catch (_) {}
+          jrsWithName.push({ ...jr, applicants: { nickname } });
+        }
+        pendingEvents.join = jrsWithName;
+      }
+      // 踢人待决（不 JOIN profiles，改用单独查询）
+      const { data: kvs, error: e2 } = await sb
+        .from("kick_votes")
+        .select("id, target_id, votes_for, total_members, expires_at, created_at, status")
+        .eq("guild_id", guild.id)
+        .eq("status", "active")
+        .order("created_at", { ascending: false })
+        .limit(5);
+      if (!e2) {
+        // 获取目标成员昵称
+        const kvsWithName = [];
+        for (const kv of (kvs || [])) {
+          let nickname = kv.target_id;
+          try {
+            const { data: prof } = await sb
+              .from("profiles")
+              .select("nickname")
+              .eq("id", kv.target_id)
+              .maybeSingle();
+            if (prof && prof.nickname) nickname = prof.nickname;
+          } catch (_) {}
+          kvsWithName.push({ ...kv, targets: { nickname } });
+        }
+        pendingEvents.kick = kvsWithName;
+      }
+
+      // 场景B时也刷新下自己的申请状态
+      if (scene.value === "B" && applyReq.id) {
+        const { data: me, error: em } = await sb
+          .from("join_requests")
+          .select("id, status, votes_for, votes_against, expires_at")
+          .eq("id", applyReq.id).single();
+        if (!em && me) {
+          applyReq.votes_for = me.votes_for;
+          applyReq.votes_against = me.votes_against;
+          applyReq.expires_at = me.expires_at;
+          // 通过/驳回/过期后刷新场景
+          if (me.status === "approved") {
+            showToast("入会已通过", "success");
+            await sleep(800);
+            return refreshAll();
+          }
+          if (me.status === "rejected") {
+            showToast("申请被驳回，可重新提交", "error");
+            scene.value = "A"; return;
+          }
+          if (me.status !== "pending" && new Date(me.expires_at) <= new Date()) {
+            showToast("申请已过期，请重新提交", "error");
+            scene.value = "A"; return;
+          }
+        }
+      }
+    }
+
+    // ====== 动作 ======
+    // 提交加入公会
+    async function doJoinGuild() {
+      inputGuildIdErr.value = "";
+      const id = inputGuildId.value.trim().toUpperCase();
+      if (!/^[A-Z2-9]{8}$/.test(id)) {
+        inputGuildIdErr.value = "公会ID为8位字母数字（不含0O1IL）";
+        return;
+      }
+      joiningGuild.value = true;
+      try {
+        const sb = getSupabase();
+        // 先查该公会存在与状态 + 成员数
+        const { data: gs, error: ge } = await sb
+          .from("guilds").select("id, name, status").eq("id", id);
+        if (ge || !gs || !gs.length) {
+          inputGuildIdErr.value = "未找到该公会，请确认ID是否正确";
+          joiningGuild.value = false; return;
+        }
+        const g = gs[0];
+        if (g.status === "frozen") {
+          inputGuildIdErr.value = "该公会已冻结，暂不接受新成员申请";
+          joiningGuild.value = false; return;
+        }
+        const { data: mc, error: ce } = await sb
+          .rpc("get_guild_active_member_count", { p_guild_id: id });
+        if (ce) throw ce;
+        const memberCount = mc || 0;
+
+        if (memberCount === 0) {
+          // 空公会直入：upsert membership（避免主键冲突，退出后再加入复用旧记录）
+          const { error: ie } = await sb.from("memberships").upsert({
+            profile_id: ZB.profileId, guild_id: id, status: "active", left_at: null,
+          }, { onConflict: "profile_id,guild_id" });
+          if (ie) throw ie;
+          const { error: ue } = await sb
+            .from("guilds").update({ created_by: ZB.profileId, status: "active" })
+            .eq("id", id);
+          if (ue) throw ue;
+          const { error: pue } = await sb
+            .from("profiles").update({ current_guild_id: id }).eq("id", ZB.profileId);
+          showToast("空公会直入成功，你是新的管理员", "success");
+          joiningGuild.value = false;
+          await sleep(500);
+          return refreshAll();
+        }
+        // 非空公会：插入 join_requests（需投票）
+        const { error: je } = await sb.from("join_requests").insert({
+          guild_id: id, applicant_id: ZB.profileId,
+        });
+        if (je) throw je;
+        showToast("已提交入会申请，请等待公会成员投票", "success");
+        joiningGuild.value = false;
+        await sleep(500);
+        return refreshAll();
+      } catch (e) {
+        console.error(e);
+        inputGuildIdErr.value = "操作失败: " + (e.message || String(e));
+      } finally { joiningGuild.value = false; }
+    }
+
+    // 创建公会
+    async function doCreateGuild() {
+      creatingGuild.value = true;
+      try {
+        const sb = getSupabase();
+        // 生成8位公会ID
+        let gid = "";
+        for (let i = 0; i < 5; i++) {
+          gid = genId();
+          const { count } = await sb.from("guilds").select("*", { count: "exact", head: true }).eq("id", gid);
+          if (count === 0) break;
+          gid = "";
+        }
+        if (!gid) throw new Error("公会ID生成失败，请重试");
+        const nm = newGuildName.value.trim();
+        const { error } = await sb.from("guilds").insert({
+          id: gid, name: nm || null, created_by: ZB.profileId,
+        });
+        if (error) throw error;
+        const { error: ie } = await sb.from("memberships").upsert({
+          profile_id: ZB.profileId, guild_id: gid, status: "active", left_at: null,
+        }, { onConflict: "profile_id,guild_id" });
+        if (ie) throw ie;
+        await sb.from("profiles").update({ current_guild_id: gid }).eq("id", ZB.profileId);
+        showToast("公会创建成功", "success");
+        showCreate.value = false;
+        newGuildName.value = "";
+        creatingGuild.value = false;
+        await sleep(400);
+        return refreshAll();
+      } catch (e) {
+        console.error(e);
+        showToast("创建失败: " + (e.message || String(e)), "error");
+      } finally { creatingGuild.value = false; }
+    }
+
+    // 退出公会（调用 RPC，数据库侧完成退出+清空+移交管理权）
+    async function doLeaveGuild() {
+      try {
+        const sb = getSupabase();
+        const { error } = await sb.rpc("leave_guild_and_transfer", {
+          p_profile_id: ZB.profileId, p_guild_id: guild.id,
+        });
+        if (error) throw error;
+        showToast("已退出公会", "success");
+        showLeave.value = false;
+        await sleep(300);
+        await refreshAll();
+      } catch (e) {
+        showToast("操作失败: " + (e.message || String(e)), "error");
+      }
+    }
+
+    // 加载公会成员列表（不 JOIN profiles，单独查昵称）
+    async function refreshGuildMembers() {
+      const sb = getSupabase();
+      const pid = ZB.profileId;
+      try {
+        const { data, error } = await sb.rpc("get_guild_members", { p_guild_id: guild.id });
+        if (error) { console.error(error); return; }
+        const out = [];
+        for (const r of (data || [])) {
+          out.push({
+            profile_id: r.profile_id,
+            nickname: r.nickname || r.profile_id,
+            status: r.member_status,
+            isMe: r.profile_id === pid,
+            isCreator: r.profile_id === r.created_by,
+          });
+        }
+        guildMembers.value = out;
+      } catch (e) {
+        console.error("refreshGuildMembers error:", e);
+      }
+    }
+
+    // 踢人
+    function openKick(m) {
+      kickTarget.value = m;
+      showKick.value = true;
+    }
+
+    async function doKick() {
+      if (!kickTarget.value) return;
+      kicking.value = true;
+      try {
+        const sb = getSupabase();
+        const { data, error } = await sb.rpc("create_kick_vote", {
+          p_guild_id: guild.id,
+          p_target_id: kickTarget.value.profile_id,
+          p_initiator_id: ZB.profileId,
+        });
+        if (error) throw error;
+        if (!data || !data.length || !data[0].success) {
+          showToast(data && data[0] ? data[0].err_msg : "发起失败", "error");
+        } else {
+          showToast("已发起踢人投票", "success");
+          showKick.value = false;
+          await sleep(300);
+          await refreshAll();
+        }
+      } catch (e) {
+        showToast("操作失败: " + (e.message || String(e)), "error");
+      } finally {
+        kicking.value = false;
+      }
+    }
+
+    // 昵称改名
+    function openNickEdit() {
+      newNick.value = ZB.nickname || "";
+      showNick.value = true;
+    }
+
+    async function doSaveNick() {
+      const nick = newNick.value.trim();
+      if (!nick) { showToast("昵称不能为空", "error"); return; }
+      if (nick.length > 24) { showToast("昵称最多24字", "error"); return; }
+      savingNick.value = true;
+      try {
+        const sb = getSupabase();
+        const { error } = await sb
+          .from("profiles")
+          .update({ nickname: nick })
+          .eq("id", ZB.profileId);
+        if (error) throw error;
+        ZB.nickname = nick;
+        showNick.value = false;
+        showToast("昵称已更新", "success");
+        await refreshGuildMembers();
+      } catch (e) {
+        showToast("修改失败: " + (e.message || String(e)), "error");
+      } finally {
+        savingNick.value = false;
+      }
+    }
+
+    // 打开入会投票详情
+    async function openJoinVote(ev) {
+      curJoinEv.value = ev;
+      const sb = getSupabase();
+      const { data: me } = await sb
+        .from("join_request_votes")
+        .select("voter_id").eq("request_id", ev.id).eq("voter_id", ZB.profileId)
+        .maybeSingle();
+      joinVoted.value = !!me;
+      showVoteJoin.value = true;
+    }
+    // 打开踢人投票详情
+    async function openKickVote(ev) {
+      curKickEv.value = ev;
+      const sb = getSupabase();
+      const { data: me } = await sb
+        .from("kick_vote_records")
+        .select("voter_id").eq("vote_id", ev.id).eq("voter_id", ZB.profileId)
+        .maybeSingle();
+      kickVoted.value = !!me;
+      showVoteKick.value = true;
+    }
+    // 入会投票（赞成/反对）
+    async function castJoinVote(type) {
+      if (!curJoinEv.value) return;
+      voting.value = true;
+      try {
+        const sb = getSupabase();
+        // 只插入投票记录，trigger 自动更新计数
+        await sb.from("join_request_votes").insert({
+          request_id: curJoinEv.value.id, voter_id: ZB.profileId, vote_type: !!type,
+        });
+        showToast(type ? "已投赞成票" : "已投反对票", "success");
+        joinVoted.value = true;
+        showVoteJoin.value = false;
+        voting.value = false;
+        await refreshPendingEvents();
+      } catch (e) {
+        showToast("投票失败: " + (e.message || String(e)), "error");
+        voting.value = false;
+      }
+    }
+    // 踢人投票
+    async function castKickVote() {
+      if (!curKickEv.value) return;
+      voting.value = true;
+      try {
+        const sb = getSupabase();
+        // 只插入投票记录，trigger 自动更新计数
+        await sb.from("kick_vote_records").insert({
+          vote_id: curKickEv.value.id, voter_id: ZB.profileId,
+        });
+        showToast("已投票，系统将自动判定结果", "success");
+        kickVoted.value = true;
+        showVoteKick.value = false;
+        voting.value = false;
+        await sleep(500);
+        refreshPendingEvents();
+      } catch (e) {
+        showToast("投票失败: " + (e.message || String(e)), "error");
+        voting.value = false;
+      }
+    }
+
+    function doLogout() {
+      logoutClear();
+      showLogout.value = false;
+      showToast("已退出登录");
+      router.replace("/login");
+    }
+
+    return {
+      loading, scene, guild, applyReq, pendingEvents,
+      showAbout, showLogout, showLeave, showCreate, showVoteJoin, showVoteKick,
+      curJoinEv, curKickEv, joinVoted, kickVoted,
+      newGuildName, creatingGuild,
+      inputGuildId, inputGuildIdErr, joiningGuild, voting,
+      guildMembers, showKick, kickTarget, kicking,
+      showNick, newNick, savingNick,
+      ZB,
+      fmtCountdown,
+      refreshAll, doJoinGuild, doCreateGuild, doLeaveGuild,
+      openJoinVote, openKickVote, castJoinVote, castKickVote,
+      openKick, doKick, openNickEdit, doSaveNick,
+      doLogout,
+      goEvaluate: () => router.push("/evaluate"),
+      goDashboard: () => router.push("/dashboard"),
+    };
+  },
+  computed: {
+    guildDisplay() {
+      return this.guild.name || this.guild.id;
+    },
+    applyProgressForPct() {
+      const n = this.applyReq.active_member_count || 1;
+      return Math.min(100, Math.round((this.applyReq.votes_for || 0) / n * 100));
+    },
+    applyProgressAgainstPct() {
+      const n = this.applyReq.active_member_count || 1;
+      return Math.min(100, Math.round((this.applyReq.votes_against || 0) / n * 100));
+    },
+    kickProgressPct() {
+      const kv = this.curKickEv; if (!kv) return 0;
+      const need = Math.ceil((kv.total_members || 1) * 0.5);
+      return Math.min(100, Math.round((kv.votes_for || 0) / Math.max(need, 1) * 100));
+    },
+  },
+  template: `
+  <div class="page-wrap">
+    <!-- 加载态 -->
+    <div v-if="loading" style="padding:20px 0">
+      <div class="skeleton" style="height:64px;margin-bottom:14px"></div>
+      <div class="skeleton" style="height:100px;margin-bottom:14px"></div>
+      <div class="skeleton" style="height:80px"></div>
+    </div>
+
+    <template v-else>
+
+    <!-- ====== 场景C：已入会 ====== -->
+    <template v-if="scene === 'C'">
+      <div class="guild-header">
+        <div class="row">
+          <div class="grow">
+            <div class="gh-name">{{ guildDisplay }}</div>
+            <div class="gh-id">公会 ID：{{ guild.id }}</div>
+            <div class="gh-meta">
+              <span class="badge badge-blue">在籍成员 {{ guild.memberCount }} 人</span>
+              <span v-if="ZB.isCreator" class="badge badge-orange">管理员</span>
+              <span v-if="ZB.isLoggedIn" class="badge badge-gray">你好，{{ ZB.nickname || ZB.profileId }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div v-if="guild.status === 'frozen'" class="frozen-bar">⚠️ 本公会已连续6个月无活动，已进入冻结状态。你仍可正常退出 / 查看历史评分。</div>
+
+      <!-- 待决议事件横幅 -->
+      <div v-if="pendingEvents.join.length + pendingEvents.kick.length > 0">
+        <div v-for="ev in pendingEvents.join.slice(0,3)" :key="'j'+ev.id" class="event-banner">
+          <div class="grow">
+            <div class="t">📩 入会申请：{{ ev.applicants && ev.applicants.nickname ? ev.applicants.nickname : '一位主播' }}</div>
+            <div class="s">👍 {{ ev.votes_for }} &nbsp; 👎 {{ ev.votes_against }} &nbsp;·&nbsp; {{ fmtCountdown(ev.expires_at) }}</div>
+          </div>
+          <button class="btn btn-outline" @click="openJoinVote(ev)">去投票</button>
+        </div>
+        <div v-for="ev in pendingEvents.kick.slice(0,3)" :key="'k'+ev.id" class="event-banner" style="border-color:rgba(239,68,68,.18);background:rgba(239,68,68,.04)">
+          <div class="grow">
+            <div class="t">🚪 移出提议：{{ ev.targets && ev.targets.nickname ? ev.targets.nickname : '一位成员' }}</div>
+            <div class="s">赞成 {{ ev.votes_for }}/{{ Math.ceil((ev.total_members||1)*0.5) }} &nbsp;·&nbsp; {{ fmtCountdown(ev.expires_at) }}</div>
+          </div>
+          <button class="btn btn-outline" style="border-color:rgba(239,68,68,.2);color:#B91C1C" @click="openKickVote(ev)">去投票</button>
+        </div>
+        <div v-if="pendingEvents.join.length + pendingEvents.kick.length > 3" class="text-center muted mb8">
+          还有 {{ pendingEvents.join.length + pendingEvents.kick.length - 3 }} 项待决议
+        </div>
+      </div>
+
+      <!-- 双入口 -->
+      <div class="entry-row">
+        <div class="entry-card score" @click="goEvaluate">
+          <div class="ic">✏️</div>
+          <div class="t">本期打分</div>
+          <div class="s">上个月周期数据</div>
+        </div>
+        <div class="entry-card dash" @click="goDashboard">
+          <div class="ic">📊</div>
+          <div class="t">数据看板</div>
+          <div class="s">个人/团体对比 + 趋势</div>
+        </div>
+      </div>
+
+      <!-- 快捷操作 -->
+      <div class="card mb0">
+        <div class="card-title">快捷操作</div>
+        <div class="quick-actions">
+          <button class="btn btn-outline w-full" @click="openNickEdit" style="color:#64748B">✏️ 修改昵称</button>
+          <button class="btn btn-outline w-full" @click="showLeave = true" style="color:#64748B">📤 退出公会</button>
+          <button v-if="ZB.isCreator" class="btn btn-outline w-full" @click="$router.push('/manage')">⚙️ 公会管理</button>
+        </div>
+
+        <div class="account-row">
+          <span @click="showAbout = true">📖 关于植播君</span>
+          <span style="color:#CBD5E1;cursor:default">|</span>
+          <span @click="showLogout = true">🚪 退出登录</span>
+        </div>
+      </div>
+
+      <!-- 成员列表（所有在籍成员可见，可发起踢人） -->
+      <div class="card" style="margin-top:14px">
+        <div class="card-title">👥 成员列表（{{ guild.memberCount }} 人在籍）</div>
+        <div v-for="m in guildMembers" :key="m.profile_id" class="member-row">
+          <div class="mr-avatar">{{ m.nickname.charAt(0) }}</div>
+          <div class="grow">
+            <div class="mr-name">
+              {{ m.nickname }}
+              <span v-if="m.isMe" class="badge badge-blue" style="margin-left:4px">我</span>
+              <span v-if="m.isCreator" class="badge badge-orange" style="margin-left:4px">创建者</span>
+            </div>
+            <div class="mr-id">{{ m.profile_id }}</div>
+          </div>
+          <span v-if="m.status !== 'active'" class="badge badge-gray">{{ m.status === 'kicked' ? '被踢' : '已退会' }}</span>
+          <button v-if="m.status === 'active' && !m.isMe"
+            class="btn-ghost" style="color:var(--c-danger);font-size:12px" @click="openKick(m)">踢人</button>
+        </div>
+      </div>
+    </template>
+
+    <!-- ====== 场景B：申请中 ====== -->
+    <template v-else-if="scene === 'B'">
+      <div class="card">
+        <div class="row" style="margin-bottom:16px">
+          <div class="ic" style="font-size:32px">⏳</div>
+          <div class="grow">
+            <div style="font-size:17px;font-weight:600">入会申请审核中</div>
+            <div class="muted">目标：{{ applyReq.guild_name }}（公会人数 {{ applyReq.active_member_count }}）</div>
+          </div>
+        </div>
+        <div class="progress">
+          <div class="for" :style="{width: applyProgressForPct + '%'}"></div>
+          <div class="against" :style="{width: applyProgressAgainstPct + '%'}"></div>
+        </div>
+        <div class="row gap8 mt8">
+          <span class="badge badge-blue">👍 赞成 {{ applyReq.votes_for }}</span>
+          <span class="badge badge-red">👎 反对 {{ applyReq.votes_against }}</span>
+        </div>
+        <div class="muted mt10" style="font-size:12px">
+          需达到公会人数 26%（{{ Math.max(1, Math.ceil((applyReq.active_member_count||1)*0.26)) }} 票）且 赞成 > 反对 方可通过。<br>
+          7 天未达结果自动过期。<br>
+          <b>{{ fmtCountdown(applyReq.expires_at) }}</b>
+        </div>
+        <button class="btn btn-outline w-full mt16" @click="refreshAll">手动刷新状态</button>
+      </div>
+    </template>
+
+    <!-- ====== 场景A：无公会 ====== -->
+    <template v-else>
+      <div class="user-head">
+        <div class="avatar">{{ (ZB.nickname || ZB.profileId).slice(0,1).toUpperCase() }}</div>
+        <div class="grow">
+          <div class="nm">你好，{{ ZB.nickname || '主播朋友' }}</div>
+          <div class="id">主播 ID：{{ ZB.profileId }}</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">加入公会</div>
+        <div class="field">
+          <input class="input" :class="{err: inputGuildIdErr}" v-model="inputGuildId"
+                 @input="inputGuildIdErr=''"
+                 placeholder="请输入公会ID（8位字母数字）" />
+          <div class="err-text" v-if="inputGuildIdErr">{{ inputGuildIdErr }}</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-outline" @click="doJoinGuild" :disabled="joiningGuild">
+            {{ joiningGuild ? '处理中...' : '加入公会' }}
+          </button>
+          <button class="btn btn-primary" @click="showCreate = true">创建新公会</button>
+        </div>
+        <div class="muted mt16">💡 没有公会ID？可联系公会管理获取，或点击「创建新公会」开启你的评价之旅。</div>
+
+        <div class="account-row">
+          <span @click="showAbout = true">📖 关于植播君</span>
+          <span style="color:#CBD5E1;cursor:default">|</span>
+          <span @click="showLogout = true">🚪 退出登录</span>
+        </div>
+      </div>
+    </template>
+
+    </template>
+
+    <!-- 底部导航 -->
+    <tab-bar v-if="scene === 'C'"></tab-bar>
+
+    <!-- ==== 弹窗：创建公会 ==== -->
+    <div v-if="showCreate" class="modal-mask" @click.self="showCreate=false">
+      <div class="modal">
+        <div class="modal-title">创建新公会</div>
+        <div class="modal-desc">
+          创建成功后你将自动成为公会首位成员与管理员。<br>
+          系统会自动生成 8 位公会 ID，可分享给其他主播加入。
+        </div>
+        <div class="field">
+          <label class="label">公会名称 <span class="muted">（选填）</span></label>
+          <input class="input" v-model="newGuildName" placeholder="输入公会名 或 公会名+运营名" />
+          <div class="muted" style="font-size:12px;margin-top:6px">示例：星辰公会 / 星辰公会-李四运营 / 星辰公会·张三</div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-outline" @click="showCreate=false">取消</button>
+          <button class="btn btn-primary" :disabled="creatingGuild" @click="doCreateGuild">
+            {{ creatingGuild ? '创建中...' : '确认创建' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==== 弹窗：退出公会确认 ==== -->
+    <confirm-modal
+      :show="showLeave"
+      title="确认退出公会？"
+      :desc="'退出 <b>' + guildDisplay + '</b> 后，历史评分保留，可随时重新申请加入。'"
+      ok-text="确认退出"
+      cancel-text="取消"
+      danger-ok
+      @close="showLeave=false"
+      @ok="doLeaveGuild"
+    ></confirm-modal>
+
+    <!-- ==== 弹窗：踢人确认 ==== -->
+    <confirm-modal
+      :show="showKick"
+      title="发起踢人投票"
+      :desc="'确认发起对 <b>' + (kickTarget ? kickTarget.nickname : '') + '</b> 的踢人投票？<br>需达到公会人数50%方可通过。'"
+      ok-text="确认发起"
+      cancel-text="取消"
+      danger-ok
+      @close="showKick=false"
+      @ok="doKick"
+    ></confirm-modal>
+
+    <!-- ==== 弹窗：修改昵称 ==== -->
+    <div v-if="showNick" class="modal-mask" @click.self="showNick=false">
+      <div class="modal">
+        <div class="modal-title">✏️ 修改昵称</div>
+        <div class="modal-desc">
+          <input class="input" v-model="newNick" placeholder="输入新昵称" maxlength="24" />
+        </div>
+        <div class="row gap8" style="margin-top:14px">
+          <button class="btn btn-outline grow" @click="showNick=false">取消</button>
+          <button class="btn btn-primary grow" :disabled="savingNick" @click="doSaveNick">{{ savingNick ? '保存中...' : '保存' }}</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==== 弹窗：入会投票详情 ==== -->
+    <div v-if="showVoteJoin && curJoinEv" class="modal-mask" @click.self="showVoteJoin=false">
+      <div class="modal">
+        <div class="modal-title">📩 入会申请投票</div>
+        <div class="modal-desc">
+          <b style="font-size:16px">{{ curJoinEv.applicants && curJoinEv.applicants.nickname ? curJoinEv.applicants.nickname : '一位主播' }}</b><br>
+          <div class="muted" style="margin-top:4px">
+            申请时间：{{ new Date(curJoinEv.created_at).toLocaleString() }}<br>
+            {{ fmtCountdown(curJoinEv.expires_at) }}
+          </div>
+        </div>
+        <div class="row gap8 mb8">
+          <span class="badge badge-blue">👍 赞成 {{ curJoinEv.votes_for }}</span>
+          <span class="badge badge-red">👎 反对 {{ curJoinEv.votes_against }}</span>
+        </div>
+        <div class="progress" style="margin-bottom:14px">
+          <div class="for" :style="{width: Math.min(100, (curJoinEv.votes_for||0)/Math.max(1,applyReq.active_member_count)*100) + '%'}"></div>
+          <div class="against" :style="{width: Math.min(100, (curJoinEv.votes_against||0)/Math.max(1,applyReq.active_member_count)*100) + '%'}"></div>
+        </div>
+        <div class="muted" style="font-size:12px">
+          规则：赞成达到公会人数 26%（且赞成 > 反对）时立即通过；反之驳回；7天到期未决则过期。
+        </div>
+        <div class="modal-actions">
+          <template v-if="joinVoted">
+            <button class="btn btn-outline w-full" disabled>已投票 ✓</button>
+            <button class="btn btn-primary" @click="showVoteJoin=false">关闭</button>
+          </template>
+          <template v-else-if="curJoinEv.status !== 'pending'">
+            <button class="btn btn-outline w-full" disabled>该申请已{{ curJoinEv.status }}</button>
+          </template>
+          <template v-else>
+            <button class="btn btn-outline" :disabled="voting" style="color:#B91C1C; border-color:rgba(239,68,68,.2)" @click="castJoinVote(false)">👎 反对</button>
+            <button class="btn btn-primary" :disabled="voting" @click="castJoinVote(true)">👍 赞成</button>
+          </template>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==== 弹窗：踢人投票详情 ==== -->
+    <div v-if="showVoteKick && curKickEv" class="modal-mask" @click.self="showVoteKick=false">
+      <div class="modal">
+        <div class="modal-title">🚪 移出提议投票</div>
+        <div class="modal-desc">
+          <b style="font-size:16px">{{ curKickEv.targets && curKickEv.targets.nickname ? curKickEv.targets.nickname : '一位成员' }}</b><br>
+          <div class="muted" style="margin-top:4px">
+            发起快照：公会 {{ curKickEv.total_members }} 人<br>
+            {{ fmtCountdown(curKickEv.expires_at) }}
+          </div>
+        </div>
+        <div class="row gap8 mb8">
+          <span class="badge badge-red">赞成踢出 {{ curKickEv.votes_for }} / {{ Math.ceil((curKickEv.total_members||1)*0.5) }}</span>
+        </div>
+        <div class="progress" style="margin-bottom:14px;background:var(--c-faint)">
+          <div class="for" style="background:var(--c-danger)" :style="{width: kickProgressPct + '%'}"></div>
+        </div>
+        <div class="muted" style="font-size:12px">
+          规则：赞成票达到 <b>50%（向上取整）</b> 时立即生效，目标被移出公会。7天到期未达阈值则投票失败。被投票对象可自投。
+        </div>
+        <div class="modal-actions">
+          <template v-if="kickVoted">
+            <button class="btn btn-outline w-full" disabled>已投赞成 ✓</button>
+            <button class="btn btn-primary" @click="showVoteKick=false">关闭</button>
+          </template>
+          <template v-else-if="curKickEv.status !== 'active'">
+            <button class="btn btn-outline w-full" disabled>该投票已{{ curKickEv.status }}</button>
+          </template>
+          <template v-else>
+            <button class="btn btn-outline" @click="showVoteKick=false">暂不投票</button>
+            <button class="btn btn-primary" :disabled="voting" style="background:#B91C1C" @click="castKickVote">👍 赞成踢出</button>
+          </template>
+        </div>
+      </div>
+    </div>
+
+    <about-modal :show="showAbout" @close="showAbout=false"></about-modal>
+
+    <confirm-modal
+      :show="showLogout"
+      title="确认退出登录？"
+      desc="退出后需重新输入主播ID和密码登录。<br><small>数据依然保留在云端，退出登录不删除任何数据。</small>"
+      ok-text="确认退出"
+      cancel-text="取消"
+      @close="showLogout=false"
+      @ok="doLogout"
+    ></confirm-modal>
+  </div>
+  `,
+});
+
+// ================== 打分页（验收点2）==================
+const EVAL_DIMS = [
+  { key: 1, name: "策划运营", items: ["活动策划与执行能力", "内容指导与选题建议", "资源调配与 prioritization", "数据分析与复盘反馈", "长期规划与战略方向"] },
+  { key: 2, name: "能力体量", items: ["公会整体主播规模", "公会运营团队专业度", "公会资源与渠道丰富度", "公会品牌影响力", "公会抗风险能力"] },
+  { key: 3, name: "诚信合规", items: ["合同条款透明度", "收益分成公平性", "信息真实不虚假宣传", "遵守平台规则", "纠纷处理公正性"] },
+  { key: 4, name: "合约体验", items: ["签约流程便捷度", "合约期限灵活性", "解约流程合理性", "权益保障到位程度", "合约条款人性化"] },
+  { key: 5, name: "扶持成长", items: ["新人孵化机制", "流量扶持力度", "培训与技能提升", "职业规划指导", "跨界合作机会"] },
+  { key: 6, name: "沟通响应", items: ["日常沟通及时性", "问题处理效率", "情绪关怀与支持", "意见收集与反馈", "危机公关应对"] },
+];
+
+const EvaluatePage = defineComponent({
+  components: { TabBar },
+  setup() {
+    const loading = ref(true);
+    const periodInfo = reactive({ id: "", month: "", status: "", locked: false, error: "" });
+    const existing = ref(null); // 已提交的评分
+    const scores = reactive({});
+    // 初始化评分数据结构
+    for (let d = 1; d <= 6; d++) {
+      for (let q = 1; q <= 5; q++) {
+        scores[`dim${d}_q${q}`] = 0;
+      }
+    }
+    const submitting = ref(false);
+    const submitted = ref(false);
+
+    function starClass(val) {
+      return (n) => n <= val ? "star-on" : "star-off";
+    }
+
+    function setStar(dim, q, n) {
+      if (periodInfo.locked) return;
+      scores[`dim${dim}_q${q}`] = n;
+    }
+
+    function calcDimScore(dim) {
+      let sum = 0, cnt = 0;
+      for (let q = 1; q <= 5; q++) {
+        const v = scores[`dim${dim}_q${q}`];
+        if (v > 0) { sum += v; cnt++; }
+      }
+      return cnt > 0 ? (sum / cnt).toFixed(1) : "—";
+    }
+
+    function calcTotal() {
+      let total = 0, cnt = 0;
+      for (let d = 1; d <= 6; d++) {
+        const ds = calcDimScore(d);
+        if (ds !== "—") { total += parseFloat(ds); cnt++; }
+      }
+      if (cnt === 6) return total.toFixed(1);
+      return "—";
+    }
+
+    function allFilled() {
+      for (let d = 1; d <= 6; d++) {
+        for (let q = 1; q <= 5; q++) {
+          if (scores[`dim${d}_q${q}`] === 0) return false;
+        }
+      }
+      return true;
+    }
+
+    async function loadPeriod() {
+      loading.value = true;
+      try {
+        const sb = getSupabase();
+        const pid = ZB.profileId;
+        // Step 1: 查 active 公会 membership（不 JOIN guilds，避免 RLS 跨表歧义）
+        const { data: mem } = await sb
+          .from("memberships")
+          .select("guild_id")
+          .eq("profile_id", pid)
+          .eq("status", "active")
+          .maybeSingle();
+        if (!mem || !mem.guild_id) {
+          loading.value = false;
+          return;
+        }
+        const guildId = mem.guild_id;
+        // Step 2: 用 RPC 取公会信息（SECURITY DEFINER，绕过 RLS）
+        let guildName = "";
+        try {
+          const { data: cr } = await sb.rpc("get_guild_creator", { p_guild_id: guildId });
+          if (cr && cr.length > 0) guildName = cr[0].guild_name || "";
+        } catch (_) {}
+
+        // 获取/创建评价周期
+        const { data: pd, error: pe } = await sb.rpc("get_or_create_eval_period", { p_guild_id: guildId });
+        if (pe) {
+          periodInfo.error = pe.message || String(pe);
+          throw pe;
+        }
+        if (pd && pd.length > 0 && pd[0].period_id) {
+          periodInfo.id = pd[0].period_id;
+          periodInfo.month = pd[0].period_month;
+          periodInfo.status = pd[0].period_status;
+          periodInfo.locked = pd[0].period_status === "locked";
+        } else {
+          periodInfo.error = "无法获取评价周期";
+        }
+
+        if (!periodInfo.id) {
+          loading.value = false;
+          return;
+        }
+
+        // 查是否已提交评分
+        const { data: es } = await sb
+          .from("evaluation_scores")
+          .select("*")
+          .eq("period_id", periodInfo.id)
+          .eq("profile_id", pid)
+          .maybeSingle();
+        if (es) {
+          existing.value = es;
+          submitted.value = true;
+          // 填充已提交数据
+          for (let d = 1; d <= 6; d++) {
+            for (let q = 1; q <= 5; q++) {
+              const k = `dim${d}_q${q}`;
+              if (es[k] != null) scores[k] = es[k];
+            }
+          }
+        }
+      } catch (e) {
+        console.error(e);
+        showToast("加载失败: " + (e.message || String(e)), "error");
+      } finally {
+        loading.value = false;
+      }
+    }
+
+    async function submitScores() {
+      if (!allFilled()) {
+        showToast("请完成所有 30 项评分后再提交", "error");
+        return;
+      }
+      if (!periodInfo.id || periodInfo.id.length < 10) {
+        showToast("评价周期未就绪，请返回重试", "error");
+        return;
+      }
+      submitting.value = true;
+      try {
+        const sb = getSupabase();
+        const pid = ZB.profileId;
+
+        // 计算六维分数
+        const dimScores = {};
+        for (let d = 1; d <= 6; d++) {
+          let sum = 0;
+          for (let q = 1; q <= 5; q++) sum += scores[`dim${d}_q${q}`];
+          dimScores[`dim${d}_score`] = parseFloat((sum / 5).toFixed(1));
+        }
+
+        const rowData = {
+          period_id: periodInfo.id,
+          profile_id: pid,
+          ...scores,
+          ...dimScores,
+        };
+
+        if (existing.value) {
+          // 更新
+          const { error } = await sb.from("evaluation_scores")
+            .update(rowData)
+            .eq("period_id", periodInfo.id)
+            .eq("profile_id", pid);
+          if (error) throw error;
+        } else {
+          // 插入
+          const { error } = await sb.from("evaluation_scores").insert(rowData);
+          if (error) throw error;
+        }
+
+        // 更新 last_evaluated_at
+        await sb.from("profiles").update({ last_evaluated_at: new Date().toISOString() }).eq("id", pid);
+
+        submitted.value = true;
+        showToast("评分已提交，窗口期内仍可修改", "success");
+      } catch (e) {
+        console.error(e);
+        showToast("提交失败: " + (e.message || String(e)), "error");
+      } finally {
+        submitting.value = false;
+      }
+    }
+
+    onMounted(() => loadPeriod());
+
+    return {
+      ZB, EVAL_DIMS, loading, periodInfo, scores, submitting, submitted,
+      starClass, setStar, calcDimScore, calcTotal, allFilled, submitScores,
+      fmtMonth: (m) => {
+        if (!m) return "";
+        const d = new Date(m);
+        return `${d.getFullYear()}年${d.getMonth() + 1}月`;
+      },
+    };
+  },
+  template: `
+  <div class="page-wrap">
+    <div v-if="loading" style="padding:20px 0">
+      <div class="skeleton" style="height:64px;margin-bottom:14px"></div>
+      <div class="skeleton" style="height:120px;margin-bottom:14px"></div>
+      <div class="skeleton" style="height:80px"></div>
+    </div>
+
+    <template v-else>
+      <div v-if="periodInfo.error" class="card">
+        <div class="card-title" style="color:var(--c-danger)">⚠️ 加载异常</div>
+        <div class="muted">{{ periodInfo.error }}</div>
+        <div class="muted mt8" style="font-size:12px">请刷新页面重试，或联系管理员检查数据库配置。</div>
+      </div>
+
+      <template v-else>
+      <!-- 周期头 -->
+      <div class="card">
+        <div class="card-title">本期打分</div>
+        <div class="muted">
+          评价周期：<b>{{ fmtMonth(periodInfo.month) }}</b><br>
+          <span v-if="periodInfo.locked" class="badge badge-gray">已锁定</span>
+          <span v-else class="badge badge-green">打分窗口期开放中</span>
+          <span v-if="submitted" class="badge badge-blue" style="margin-left:6px">已提交</span>
+        </div>
+        <div class="muted mt8" style="font-size:12px">
+          <span v-if="periodInfo.locked">该周期已锁定，评分不可修改。</span>
+          <span v-else>窗口期内（每月1-7日）可随时修改，8日自动锁定。</span>
+        </div>
+      </div>
+
+      <!-- 六维评分 -->
+      <div v-for="dim in EVAL_DIMS" :key="dim.key" class="card">
+        <div class="card-title">
+          {{ dim.key }}. {{ dim.name }}
+          <span class="badge badge-blue" style="margin-left:8px">{{ calcDimScore(dim.key) }}</span>
+        </div>
+        <div v-for="(item, idx) in dim.items" :key="idx" class="eval-item">
+          <div class="eval-label">{{ idx + 1 }}. {{ item }}</div>
+          <div class="stars">
+            <span v-for="n in 5" :key="n"
+              :class="['star', scores['dim' + dim.key + '_q' + (idx+1)] >= n ? 'star-on' : 'star-off']"
+              @click="setStar(dim.key, idx+1, n)">{{ n <= scores['dim' + dim.key + '_q' + (idx+1)] ? '★' : '☆' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 总分 + 提交 -->
+      <div class="card mb0">
+        <div class="row" style="justify-content:space-between">
+          <div style="font-size:16px;font-weight:600">个人总评分</div>
+          <div style="font-size:24px;font-weight:700;color:var(--c-primary)">{{ calcTotal() }}</div>
+        </div>
+        <button v-if="!periodInfo.locked"
+          class="btn btn-primary mt12"
+          :disabled="submitting || !allFilled()"
+          @click="submitScores">
+          {{ submitting ? '提交中...' : (submitted ? '修改评分' : '提交评分') }}
+        </button>
+        <div v-if="!allFilled() && !periodInfo.locked" class="muted mt8" style="font-size:12px;text-align:center">
+          还有未评分项，完成全部 30 项后可提交
+        </div>
+      </div>
+      </template>
+    </template>
+
+    <tab-bar></tab-bar>
+  </div>
+  `,
+});
+
+// ================== 看板页（验收点2实现）==================
+// 雷达图子组件（纯 SVG，复用于本期/历史/导出）
+const RadarChart = {
+  props: {
+    self: { type: Object, default: null },     // { dim1..6 }
+    group: { type: Object, default: null },    // { dim1..6 }
+    showSelf: { type: Boolean, default: true },
+    showGroup: { type: Boolean, default: true },
+    size: { type: Number, default: 260 },
+  },
+  setup(props) {
+    const DIM_NAMES = ["策划运营", "能力体量", "诚信合规", "合约体验", "扶持成长", "沟通响应"];
+    const cx = computed(() => props.size / 2);
+    const cy = computed(() => props.size / 2);
+    const R = computed(() => props.size / 2 - 52);
+
+    function pointFor(dimIdx, value) {
+      const ang = -Math.PI / 2 + (dimIdx * Math.PI * 2) / 6;
+      const r = (Number(value) / 5) * R.value;
+      return { x: cx.value + Math.cos(ang) * r, y: cy.value + Math.sin(ang) * r };
+    }
+
+    const selfArr = computed(() => props.self
+      ? [props.self.dim1, props.self.dim2, props.self.dim3, props.self.dim4, props.self.dim5, props.self.dim6]
+      : null);
+    const groupArr = computed(() => props.group
+      ? [props.group.dim1, props.group.dim2, props.group.dim3, props.group.dim4, props.group.dim5, props.group.dim6]
+      : null);
+
+    const selfPoly = computed(() => {
+      if (!selfArr.value) return "";
+      return selfArr.value.map((v, i) => {
+        const p = pointFor(i, v);
+        return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+      }).join(" ");
+    });
+    const groupPoly = computed(() => {
+      if (!groupArr.value) return "";
+      return groupArr.value.map((v, i) => {
+        const p = pointFor(i, v);
+        return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+      }).join(" ");
+    });
+
+    function gridPoints(lv) {
+      const pts = [];
+      for (let i = 0; i < 6; i++) {
+        const ang = -Math.PI / 2 + (i * Math.PI * 2) / 6;
+        const r = (lv / 5) * R.value;
+        pts.push(`${(cx.value + Math.cos(ang) * r).toFixed(1)},${(cy.value + Math.sin(ang) * r).toFixed(1)}`);
+      }
+      return pts.join(" ");
+    }
+    function axisEnd(i) {
+      const ang = -Math.PI / 2 + (i * Math.PI * 2) / 6;
+      return { x: cx.value + Math.cos(ang) * R.value, y: cy.value + Math.sin(ang) * R.value };
+    }
+    function labelPos(i, offset = 16) {
+      const ang = -Math.PI / 2 + (i * Math.PI * 2) / 6;
+      return {
+        x: cx.value + Math.cos(ang) * (R.value + offset),
+        y: cy.value + Math.sin(ang) * (R.value + offset),
+      };
+    }
+    return { DIM_NAMES, cx, cy, R, selfPoly, groupPoly, gridPoints, axisEnd, labelPos, selfArr, groupArr };
+  },
+  template: `
+  <svg :width="size" :height="size" :viewBox="'0 0 ' + size + ' ' + size" xmlns="http://www.w3.org/2000/svg">
+    <polygon v-for="lv in 5" :key="lv" :points="gridPoints(lv)" fill="none" stroke="#E2E8F0" stroke-width="0.5"/>
+    <line v-for="i in 6" :key="'ax'+i" :x1="cx" :y1="cy" :x2="axisEnd(i-1).x" :y2="axisEnd(i-1).y" stroke="#E2E8F0" stroke-width="0.5"/>
+    <polygon v-if="showGroup && groupPoly" :points="groupPoly" fill="rgba(245,158,11,0.18)" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <polygon v-if="showSelf && selfPoly" :points="selfPoly" fill="rgba(37,99,235,0.18)" stroke="#2563EB" stroke-width="1.5"/>
+    <g v-for="i in 6" :key="'lb'+i">
+      <text :x="labelPos(i-1, 12).x" :y="labelPos(i-1, 12).y" font-size="10" text-anchor="middle" fill="#64748B">{{ DIM_NAMES[i-1] }}</text>
+      <text v-if="showSelf && selfArr && selfArr[i-1] != null" :x="labelPos(i-1, 26).x" :y="labelPos(i-1, 26).y" font-size="10" text-anchor="middle" fill="#2563EB" font-weight="600">你{{ selfArr[i-1] }}</text>
+      <text v-if="showGroup && groupArr && groupArr[i-1] != null" :x="labelPos(i-1, 38).x" :y="labelPos(i-1, 38).y" font-size="10" text-anchor="middle" fill="#B45309">大{{ groupArr[i-1] }}</text>
+    </g>
+  </svg>
+  `,
+};
+
+// ================== 看板页（验收点2实现）==================
+const DashboardPage = defineComponent({
+  components: { TabBar, ConfirmModal, RadarChart },
+  setup() {
+    const router = useRouter();
+    const loading = ref(true);
+    const guilds = ref([]);
+    const curGuildId = ref("");
+    const tab = ref(1); // 1=本期 2=历史 3=趋势
+    const showSelf = ref(true);
+    const showGroup = ref(true);
+
+    const currentPeriod = reactive({ month: "", status: "", id: "" });
+    const selfScores = ref(null);
+    const groupSummary = ref(null);
+
+    const periods = ref([]);
+    const histYear = ref("");
+    const histMonth = ref("");
+    const histSelf = ref(null);
+    const histGroup = ref(null);
+
+    const trendDim = ref("total"); // total | dim1..6
+    const trendData = ref([]);
+    const trendOffset = ref(0); // 拖动偏移（从右端往左看的月数）
+    const trendWindow = 6; // 可视窗口月数
+
+    const showExport = ref(false);
+
+    function fmtMonth(m) {
+      if (!m) return "";
+      const d = new Date(m);
+      return `${d.getFullYear()}年${d.getMonth() + 1}月`;
+    }
+    function fmtMonthShort(m) {
+      if (!m) return "";
+      const d = new Date(m);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    }
+    function fmt1(v) { return v == null ? "—" : Number(v).toFixed(1); }
+    function sumOf(s) {
+      if (!s) return null;
+      const arr = [s.dim1, s.dim2, s.dim3, s.dim4, s.dim5, s.dim6];
+      if (arr.some(v => v == null)) return null;
+      return arr.reduce((a, b) => a + Number(b), 0);
+    }
+
+    async function loadGuilds() {
+      const sb = getSupabase();
+      const pid = ZB.profileId;
+      // 不 JOIN guilds，改用 RPC 逐个取公会信息，避开 RLS 跨表歧义
+      const { data, error } = await sb
+        .from("memberships")
+        .select("guild_id, status, joined_at")
+        .eq("profile_id", pid)
+        .order("joined_at", { ascending: false });
+      if (error) throw error;
+      const seen = new Set();
+      const uniq = [];
+      for (const m of (data || [])) {
+        if (seen.has(m.guild_id)) continue;
+        seen.add(m.guild_id);
+        let name = m.guild_id;
+        let status = "active";
+        try {
+          const { data: cr } = await sb.rpc("get_guild_creator", { p_guild_id: m.guild_id });
+          if (cr && cr.length > 0) {
+            name = cr[0].guild_name || m.guild_id;
+          }
+        } catch (_) {}
+        uniq.push({
+          id: m.guild_id,
+          name,
+          status,
+          active: m.status === "active",
+        });
+      }
+      guilds.value = uniq;
+      const cur = uniq.find(g => g.active);
+      curGuildId.value = cur ? cur.id : (uniq.length > 0 ? uniq[0].id : "");
+    }
+
+    async function loadCurrent() {
+      if (!curGuildId.value) return;
+      const sb = getSupabase();
+      const pid = ZB.profileId;
+      const { data: pd, error: pe } = await sb.rpc("get_or_create_eval_period", { p_guild_id: curGuildId.value });
+      if (pe) throw pe;
+      if (!pd || !pd.length) return;
+      currentPeriod.id = pd[0].period_id;
+      currentPeriod.month = pd[0].period_month;
+      currentPeriod.status = pd[0].period_status;
+      const { data: es } = await sb
+        .from("evaluation_scores")
+        .select("dim1_score, dim2_score, dim3_score, dim4_score, dim5_score, dim6_score")
+        .eq("period_id", pd[0].period_id)
+        .eq("profile_id", pid)
+        .maybeSingle();
+      selfScores.value = es ? {
+        dim1: es.dim1_score, dim2: es.dim2_score, dim3: es.dim3_score,
+        dim4: es.dim4_score, dim5: es.dim5_score, dim6: es.dim6_score,
+      } : null;
+      const { data: gs, error: ge } = await sb.rpc("get_guild_summary", {
+        p_guild_id: curGuildId.value, p_period_month: pd[0].period_month,
+      });
+      if (ge) throw ge;
+      if (gs && gs.length > 0) {
+        groupSummary.value = {
+          dim1: gs[0].dim1_avg, dim2: gs[0].dim2_avg, dim3: gs[0].dim3_avg,
+          dim4: gs[0].dim4_avg, dim5: gs[0].dim5_avg, dim6: gs[0].dim6_avg,
+          participants: gs[0].total_participants, trimmed: gs[0].trimmed_count,
+        };
+      } else {
+        groupSummary.value = null;
+      }
+    }
+
+    async function loadPeriods() {
+      const sb = getSupabase();
+      const { data, error } = await sb.rpc("get_guild_periods", { p_guild_id: curGuildId.value });
+      if (error) throw error;
+      periods.value = data || [];
+      const locked = (data || []).filter(p => p.period_status === "locked");
+      const target = locked[0] || (data || [])[0];
+      if (target) {
+        const d = new Date(target.period_month);
+        histYear.value = String(d.getFullYear());
+        histMonth.value = String(d.getMonth() + 1).padStart(2, "0");
+      }
+    }
+
+    async function loadHistory() {
+      if (!histYear.value || !histMonth.value || !curGuildId.value) return;
+      const monthDate = `${histYear.value}-${histMonth.value}-01`;
+      const sb = getSupabase();
+      const pid = ZB.profileId;
+      const { data: gs, error: ge } = await sb.rpc("get_guild_summary", {
+        p_guild_id: curGuildId.value, p_period_month: monthDate,
+      });
+      if (ge) throw ge;
+      if (gs && gs.length > 0) {
+        histGroup.value = {
+          dim1: gs[0].dim1_avg, dim2: gs[0].dim2_avg, dim3: gs[0].dim3_avg,
+          dim4: gs[0].dim4_avg, dim5: gs[0].dim5_avg, dim6: gs[0].dim6_avg,
+          participants: gs[0].total_participants, trimmed: gs[0].trimmed_count,
+        };
+      } else {
+        histGroup.value = null;
+      }
+      const { data: ep } = await sb.rpc("get_period_id", {
+        p_guild_id: curGuildId.value, p_period_month: monthDate,
+      });
+      if (ep && ep.length > 0) {
+        const { data: es } = await sb
+          .from("evaluation_scores")
+          .select("dim1_score, dim2_score, dim3_score, dim4_score, dim5_score, dim6_score")
+          .eq("period_id", ep[0].period_id)
+          .eq("profile_id", pid)
+          .maybeSingle();
+        histSelf.value = es ? {
+          dim1: es.dim1_score, dim2: es.dim2_score, dim3: es.dim3_score,
+          dim4: es.dim4_score, dim5: es.dim5_score, dim6: es.dim6_score,
+        } : null;
+      } else {
+        histSelf.value = null;
+      }
+    }
+
+    async function loadTrend() {
+      const sb = getSupabase();
+      const pid = ZB.profileId;
+      const { data: ps, error } = await sb.rpc("get_guild_periods", { p_guild_id: curGuildId.value });
+      if (error) throw error;
+      const sorted = (ps || []).filter(p => p.participant_count > 0)
+        .sort((a, b) => new Date(a.period_month) - new Date(b.period_month));
+      const out = [];
+      for (const p of sorted) {
+        const { data: gs } = await sb.rpc("get_guild_summary", {
+          p_guild_id: curGuildId.value, p_period_month: p.period_month,
+        });
+        const g = gs && gs[0] ? {
+          dim1: gs[0].dim1_avg, dim2: gs[0].dim2_avg, dim3: gs[0].dim3_avg,
+          dim4: gs[0].dim4_avg, dim5: gs[0].dim5_avg, dim6: gs[0].dim6_avg,
+          participants: gs[0].total_participants, trimmed: gs[0].trimmed_count,
+        } : null;
+        const { data: ep } = await sb.rpc("get_period_id", {
+          p_guild_id: curGuildId.value, p_period_month: p.period_month,
+        });
+        let s = null;
+        if (ep && ep.length > 0) {
+          const { data: es } = await sb
+            .from("evaluation_scores")
+            .select("dim1_score, dim2_score, dim3_score, dim4_score, dim5_score, dim6_score")
+            .eq("period_id", ep[0].period_id)
+            .eq("profile_id", pid)
+            .maybeSingle();
+          if (es) s = {
+            dim1: es.dim1_score, dim2: es.dim2_score, dim3: es.dim3_score,
+            dim4: es.dim4_score, dim5: es.dim5_score, dim6: es.dim6_score,
+          };
+        }
+        out.push({ month: p.period_month, self: s, group: g });
+      }
+      trendData.value = out;
+      trendOffset.value = 0;
+    }
+
+    async function doExport() {
+      showExport.value = false;
+      const g = guilds.value.find(x => x.id === curGuildId.value);
+      const gname = g ? g.name : "公会";
+      const fname = sanitizeFileName(gname);
+      const today = new Date();
+      const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+      // 报告使用最近12个月数据（仅团体，不含个人）
+      const exportData = trendData.value.slice(-12);
+      const html = buildReportHtml(gname, curGuildId.value, exportData, today);
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `公会报告_${fname}_${dateStr}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+      showToast("报告已导出", "success");
+    }
+
+    function buildReportHtml(gname, gid, trend, today) {
+      const DIM_NAMES = ["策划运营", "能力体量", "诚信合规", "合约体验", "扶持成长", "沟通响应"];
+      const DIM_KEYS = ["dim1", "dim2", "dim3", "dim4", "dim5", "dim6"];
+      const months = trend.map(t => fmtMonthShort(t.month));
+      const participants = trend.map(t => t.group ? t.group.participants : 0);
+      const hasData = trend.length > 0 && trend.some(t => t.group);
+
+      // 预生成所有月份的雷达图 SVG
+      let radarSvgs = {};
+      let radarMonthOptions = "";
+      for (let mi = 0; mi < trend.length; mi++) {
+        const t = trend[mi];
+        if (!t.group) continue;
+        const cx = 80, cy = 80, R = 56;
+        const arr = [t.group.dim1, t.group.dim2, t.group.dim3, t.group.dim4, t.group.dim5, t.group.dim6];
+        const pts = arr.map((v, i) => {
+          const r = (Number(v) / 5) * R;
+          const ang = -Math.PI / 2 + (i * Math.PI * 2) / 6;
+          return [cx + Math.cos(ang) * r, cy + Math.sin(ang) * r];
+        });
+        const polyPts = pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+        let grid = "";
+        for (let lv = 1; lv <= 5; lv++) {
+          const rr = (lv / 5) * R;
+          grid += `<circle cx="${cx}" cy="${cy}" r="${rr.toFixed(1)}" fill="none" stroke="#E2E8F0" stroke-width="0.5"/>`;
+        }
+        let labels = "";
+        for (let i = 0; i < 6; i++) {
+          const ang = -Math.PI / 2 + (i * Math.PI * 2) / 6;
+          const lx = cx + Math.cos(ang) * (R + 10);
+          const ly = cy + Math.sin(ang) * (R + 10);
+          labels += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="8" text-anchor="middle" fill="#64748B">${DIM_NAMES[i]}</text>`;
+          const vx = cx + Math.cos(ang) * (R + 22);
+          const vy = cy + Math.sin(ang) * (R + 22);
+          labels += `<text x="${vx.toFixed(1)}" y="${vy.toFixed(1)}" font-size="9" text-anchor="middle" fill="#1E293B" font-weight="600">${fmt1(arr[i])}</text>`;
+        }
+        radarSvgs[mi] = `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">${grid}<polygon points="${polyPts}" fill="rgba(245,158,11,0.18)" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="3,2"/>${pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2" fill="#F59E0B"/>`).join("")}${labels}</svg>`;
+        radarMonthOptions += `<option value="${mi}">${months[mi]}</option>`;
+      }
+
+      // 趋势图：仅团体，支持7种视图切换
+      const W = 320, H = 160, P = 28;
+      const xs = months.map((_, i) => P + (W - 2 * P) * (months.length > 1 ? i / (months.length - 1) : 0.5));
+      const yOf = (v) => v == null ? null : (H - P - ((Number(v) - 6) / 24) * (H - 2 * P));
+      const pathOf = (vals) => {
+        const parts = [];
+        for (let i = 0; i < vals.length; i++) {
+          if (vals[i] == null) continue;
+          const y = yOf(vals[i]);
+          parts.push(`${parts.length === 0 ? 'M' : 'L'}${xs[i].toFixed(1)},${y.toFixed(1)}`);
+        }
+        return parts.join(" ");
+      };
+
+      // 为每个维度生成趋势 SVG
+      let trendSvgs = {};
+      const VIEW_TABS = [{ key: "total", name: "总分" }, ...DIM_KEYS.map((k, i) => ({ key: k, name: DIM_NAMES[i] }))];
+      for (const tab of VIEW_TABS) {
+        const vals = trend.map(t => {
+          if (!t.group) return null;
+          if (tab.key === "total") return sumOf(t.group);
+          return t.group[tab.key];
+        });
+        const yGrid = [6, 12, 18, 24, 30].map(v => {
+          const y = yOf(v);
+          return `<line x1="${P}" y1="${y.toFixed(1)}" x2="${W - P}" y2="${y.toFixed(1)}" stroke="#F1F5F9" stroke-width="0.5"/><text x="${P - 4}" y="${(y + 3).toFixed(1)}" font-size="8" text-anchor="end" fill="#94A3B8">${v}</text>`;
+        }).join("");
+        const xLabels = months.map((m, i) => `<text x="${xs[i].toFixed(1)}" y="${H - P + 12}" font-size="8" text-anchor="middle" fill="#64748B">${m}</text>`).join("");
+        const pCount = participants.map((p, i) => `<text x="${xs[i].toFixed(1)}" y="${H - P + 22}" font-size="7" text-anchor="middle" fill="#94A3B8">${p}人</text>`).join("");
+        const groupPath = pathOf(vals);
+        const groupDots = vals.map((v, i) => v == null ? "" : `<circle cx="${xs[i].toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="2" fill="#F59E0B"/>`).join("");
+        const groupLabels = vals.map((v, i) => v == null ? "" : `<text x="${xs[i].toFixed(1)}" y="${yOf(v).toFixed(1) - 4}" font-size="7" text-anchor="middle" fill="#B45309">${fmt1(v)}</text>`).join("");
+        trendSvgs[tab.key] = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><line x1="${P}" y1="${H - P}" x2="${W - P}" y2="${H - P}" stroke="#CBD5E1" stroke-width="1"/><line x1="${P}" y1="${P}" x2="${P}" y2="${H - P}" stroke="#CBD5E1" stroke-width="1"/>${yGrid}${xLabels}${pCount}<path d="${groupPath}" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="3,2"/>${groupDots}${groupLabels}</svg>`;
+      }
+
+      const radarKeys = Object.keys(radarSvgs);
+      const latestIdx = radarKeys.length > 0 ? radarKeys[radarKeys.length - 1] : -1;
+      const radarHtml = radarKeys.length > 0
+        ? `<select id="radarMonthSel" onchange="switchRadar()" style="font-size:13px;padding:4px 8px;border:1px solid #E2E8F0;border-radius:8px;margin-bottom:8px;">${radarMonthOptions}</select><div id="radarBox" style="text-align:center;">${radarSvgs[latestIdx]}</div>`
+        : "<div style='font-size:12px;color:#94A3B8;text-align:center;'>暂无团体数据</div>";
+
+      const trendTabsHtml = VIEW_TABS.map((t, i) =>
+        `<button onclick="switchTrend('${t.key}')" style="font-size:12px;padding:4px 10px;white-space:nowrap;border:1px solid #E2E8F0;background:${i === 0 ? '#F59E0B' : '#fff'};color:${i === 0 ? '#fff' : '#64748B'};border-radius:999px;cursor:pointer;">${t.name}</button>`
+      ).join("");
+
+      let trendHtml = "<div style='font-size:12px;color:#94A3B8;text-align:center;'>暂无趋势数据</div>";
+      if (hasData) {
+        const trendSvgHtml = VIEW_TABS.map((t, i) =>
+          `<div id="trend_${t.key}" style="display:${i === 0 ? 'block' : 'none'};text-align:center;">${trendSvgs[t.key]}</div>`
+        ).join("");
+        trendHtml = `<div style="display:flex;gap:6px;margin-bottom:8px;overflow-x:auto;padding-bottom:4px;">${trendTabsHtml}</div>${trendSvgHtml}`;
+      }
+
+      const radarDataJson = JSON.stringify(radarSvgs);
+      const algoText = hasData
+        ? (trend[trend.length - 1].group && trend[trend.length - 1].group.trimmed < trend[trend.length - 1].group.participants
+          ? "📐 本周期团体评分为截尾均值（已剔除总分最高/最低各10%成员）"
+          : "📐 本周期团体评分为算术均值（参与人数少，未剔除极端值）")
+        : "📐 团体评分为截尾均值（剔除最高/最低各10%），参与人数 ≤ 9 时为算术均值。";
+
+      const SCRIPT_OPEN = "<" + "script>";
+      const SCRIPT_CLOSE = "<" + "/script>";
+
+      return "<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"><title>公会报告 · " + gname + "</title></head>"
+      + "<body style=\"font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#F8FAFC;margin:0;padding:24px;color:#1E293B;\">"
+      + "<div style=\"max-width:480px;margin:0 auto;background:#fff;border-radius:14px;padding:24px;box-shadow:0 1px 3px rgba(15,23,42,.08);\">"
+      + "<div style=\"text-align:center;padding-bottom:12px;border-bottom:1px solid #E2E8F0;margin-bottom:16px;\">"
+      + "<div style=\"font-size:13px;color:#64748B;\">植播君 · 公会报告</div>"
+      + "<div style=\"font-size:22px;font-weight:700;color:#F59E0B;margin:4px 0;\">" + gname + "</div>"
+      + "<div style=\"font-size:12px;color:#94A3B8;\">公会ID：" + gid + " · 生成时间：" + today.toLocaleString('zh-CN') + "</div>"
+      + "</div>"
+      + "<div style=\"font-size:13px;color:#64748B;margin-bottom:6px;\">团体汇总雷达图</div>"
+      + "<div style=\"text-align:center;margin-bottom:16px;\">" + radarHtml + "</div>"
+      + "<div style=\"font-size:13px;color:#64748B;margin-bottom:6px;\">最近 " + months.length + " 期趋势</div>"
+      + "<div style=\"margin-bottom:16px;\">" + trendHtml + "</div>"
+      + "<div style=\"font-size:11px;color:#94A3B8;line-height:1.7;border-top:1px solid #E2E8F0;padding-top:10px;\">"
+      + algoText + "<br>本报告由植播君生成，不包含任何个人评分数据。"
+      + "</div></div>"
+      + SCRIPT_OPEN
+      + "var radarData = " + radarDataJson + ";"
+      + "function switchRadar(){var s=document.getElementById('radarMonthSel');document.getElementById('radarBox').innerHTML=radarData[s.value];}"
+      + "function switchTrend(key){var tabs=['total','dim1','dim2','dim3','dim4','dim5','dim6'];for(var i=0;i<tabs.length;i++){var el=document.getElementById('trend_'+tabs[i]);if(el)el.style.display=(tabs[i]===key)?'block':'none';}var btns=document.querySelectorAll('[onclick^=switchTrend]');var names=['总分','策划运营','能力体量','诚信合规','合约体验','扶持成长','沟通响应'];for(var j=0;j<btns.length;j++){var isAct=btns[j].textContent===names[tabs.indexOf(key)];btns[j].style.background=isAct?'#F59E0B':'#fff';btns[j].style.color=isAct?'#fff':'#64748B';}}"
+      + SCRIPT_CLOSE
+      + "</body></html>";
+    }
+
+    async function selectGuild(id) {
+      if (curGuildId.value === id) return;
+      curGuildId.value = id;
+      await reload();
+    }
+
+    async function reload() {
+      loading.value = true;
+      try {
+        await loadCurrent();
+        await loadPeriods();
+        await loadHistory();
+        await loadTrend();
+      } catch (e) {
+        console.error(e);
+        showToast("加载失败: " + (e.message || String(e)), "error");
+      } finally {
+        loading.value = false;
+      }
+    }
+
+    watch([histYear, histMonth], () => { if (histYear.value && histMonth.value) loadHistory(); });
+
+    onMounted(async () => {
+      try {
+        await loadGuilds();
+        if (curGuildId.value) await reload();
+        else loading.value = false;
+      } catch (e) {
+        console.error(e);
+        showToast("加载失败: " + (e.message || String(e)), "error");
+        loading.value = false;
+      }
+    });
+
+    const years = computed(() => {
+      const ys = new Set();
+      (periods.value || []).forEach(p => ys.add(String(new Date(p.period_month).getFullYear())));
+      return Array.from(ys).sort().reverse();
+    });
+    const months_ = computed(() => {
+      if (!histYear.value) return [];
+      const ms = [];
+      (periods.value || []).forEach(p => {
+        const d = new Date(p.period_month);
+        if (String(d.getFullYear()) === histYear.value) {
+          ms.push({ m: String(d.getMonth() + 1).padStart(2, "0"), count: p.participant_count });
+        }
+      });
+      return ms.sort((a, b) => b.m.localeCompare(a.m));
+    });
+    const currentActiveId = computed(() => {
+      const g = guilds.value.find(x => x.active);
+      return g ? g.id : "";
+    });
+
+    // 趋势图坐标系
+    const trendW = 300, trendH = 140, trendP = 28;
+    // 可视窗口数据（根据偏移截取）
+    const trendView = computed(() => {
+      const n = trendData.value.length;
+      if (n === 0) return [];
+      const end = n - trendOffset.value;
+      const start = Math.max(0, end - trendWindow);
+      return trendData.value.slice(start, end);
+    });
+    const trendXs = computed(() => trendView.value.map((_, i) => {
+      const n = trendView.value.length;
+      return trendP + (trendW - 2 * trendP) * (n > 1 ? i / (n - 1) : 0.5);
+    }));
+    function trendY(v) {
+      if (v == null) return null;
+      return trendH - trendP - ((Number(v) - 6) / 24) * (trendH - 2 * trendP);
+    }
+    function trendVal(item) {
+      if (!item) return null;
+      if (trendDim.value === "total") return sumOf(item);
+      return item[trendDim.value];
+    }
+    const trendSelfPath = computed(() => {
+      const parts = [];
+      trendView.value.forEach((it, i) => {
+        const v = trendVal(it.self);
+        if (v == null) return;
+        parts.push(`${parts.length === 0 ? 'M' : 'L'}${trendXs.value[i].toFixed(1)},${trendY(v).toFixed(1)}`);
+      });
+      return parts.join(" ");
+    });
+    const trendGroupPath = computed(() => {
+      const parts = [];
+      trendView.value.forEach((it, i) => {
+        const v = trendVal(it.group);
+        if (v == null) return;
+        parts.push(`${parts.length === 0 ? 'M' : 'L'}${trendXs.value[i].toFixed(1)},${trendY(v).toFixed(1)}`);
+      });
+      return parts.join(" ");
+    });
+    // 触摸拖动
+    let touchStartX = 0, touchStartOffset = 0;
+    function onTrendTouchStart(e) {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartOffset = trendOffset.value;
+    }
+    function onTrendTouchMove(e) {
+      if (e.touches.length !== 1) return;
+      e.preventDefault();
+      const dx = e.touches[0].clientX - touchStartX;
+      const monthWidth = (trendW - 2 * trendP) / Math.max(1, trendView.value.length - 1);
+      const shift = Math.round(-dx / monthWidth);
+      const maxOffset = Math.max(0, trendData.value.length - trendWindow);
+      trendOffset.value = Math.min(maxOffset, Math.max(0, touchStartOffset + shift));
+    }
+
+    const DIM_TABS = [
+      { key: "total", name: "总分" },
+      { key: "dim1", name: "策划运营" },
+      { key: "dim2", name: "能力体量" },
+      { key: "dim3", name: "诚信合规" },
+      { key: "dim4", name: "合约体验" },
+      { key: "dim5", name: "扶持成长" },
+      { key: "dim6", name: "沟通响应" },
+    ];
+
+    return {
+      ZB, loading, guilds, curGuildId, currentActiveId,
+      tab, showSelf, showGroup,
+      currentPeriod, selfScores, groupSummary,
+      periods, histYear, histMonth, histSelf, histGroup,
+      trendDim, trendData, trendView, DIM_TABS,
+      trendOffset, trendWindow, onTrendTouchStart, onTrendTouchMove,
+      years, months: months_,
+      showExport,
+      fmtMonth, fmtMonthShort, fmt1, sumOf,
+      selectGuild, reload,
+      exportReport: () => showExport.value = true,
+      doExport,
+      goCurrent: () => { if (currentActiveId.value) selectGuild(currentActiveId.value); },
+      trendW, trendH, trendP, trendXs, trendY, trendVal, trendSelfPath, trendGroupPath,
+    };
+  },
+  template: `
+  <div class="page-wrap">
+    <div v-if="loading" style="padding:20px 0">
+      <div class="skeleton" style="height:64px;margin-bottom:14px"></div>
+      <div class="skeleton" style="height:120px;margin-bottom:14px"></div>
+      <div class="skeleton" style="height:80px"></div>
+    </div>
+
+    <template v-else>
+      <div v-if="!guilds.length" class="placeholder">
+        <div class="ic">📊</div>
+        <div class="t">还没有可查看的公会</div>
+        <div class="s">加入公会后即可查看数据看板</div>
+      </div>
+
+      <template v-else>
+        <!-- 区块S：公会切换器 -->
+        <div class="guild-switcher">
+          <div v-for="g in guilds" :key="g.id"
+            :class="['sw-item', { active: g.id === curGuildId, current: g.active }]"
+            @click="selectGuild(g.id)">
+            {{ g.name || g.id }}<span v-if="g.active"> 📍</span>
+          </div>
+        </div>
+
+        <!-- 区块0：顶部色块提示 -->
+        <div class="card" style="padding:10px 14px;display:flex;gap:16px;font-size:12px">
+          <span style="display:inline-flex;align-items:center;gap:6px">
+            <span style="width:10px;height:10px;background:#2563EB;border-radius:2px;display:inline-block"></span>
+            你的评分（个人）
+          </span>
+          <span style="display:inline-flex;align-items:center;gap:6px">
+            <span style="width:10px;height:10px;background:#F59E0B;border-radius:2px;display:inline-block"></span>
+            大家评分（团体）
+          </span>
+        </div>
+
+        <!-- Tab 切换 -->
+        <div class="dash-tabs mt12">
+          <div :class="['dash-tab', { active: tab === 1 }]" @click="tab = 1">📊 本期评价</div>
+          <div :class="['dash-tab', { active: tab === 2 }]" @click="tab = 2">📅 历史调阅</div>
+          <div :class="['dash-tab', { active: tab === 3 }]" @click="tab = 3">📈 趋势分析</div>
+        </div>
+
+        <!-- Tab1：本期评价 -->
+        <div v-if="tab === 1">
+          <div class="card">
+            <div class="row" style="justify-content:space-between;margin-bottom:8px">
+              <div class="card-title" style="margin:0">{{ fmtMonth(currentPeriod.month) }}</div>
+              <div style="font-size:12px">
+                <label style="margin-right:10px;cursor:pointer">
+                  <input type="checkbox" v-model="showSelf" /> 我
+                </label>
+                <label style="cursor:pointer">
+                  <input type="checkbox" v-model="showGroup" /> 大家
+                </label>
+              </div>
+            </div>
+            <div class="row" style="justify-content:space-around;margin-bottom:8px">
+              <div style="text-align:center">
+                <div style="font-size:12px;color:var(--c-sub)">你的总分</div>
+                <div style="font-size:22px;font-weight:700;color:var(--c-primary)">{{ fmt1(sumOf(selfScores)) }}</div>
+              </div>
+              <div style="text-align:center">
+                <div style="font-size:12px;color:var(--c-sub)">大家总分</div>
+                <div style="font-size:22px;font-weight:700;color:#F59E0B">{{ fmt1(sumOf(groupSummary)) }}</div>
+              </div>
+            </div>
+            <div style="text-align:center">
+              <radar-chart :self="selfScores" :group="groupSummary" :show-self="showSelf" :show-group="showGroup"></radar-chart>
+            </div>
+            <div class="muted" style="font-size:11px;text-align:center;margin-top:6px">
+              <span v-if="groupSummary && groupSummary.trimmed < groupSummary.participants">📐 截尾均值（已剔除最高/最低各10%）</span>
+              <span v-else>📐 算术均值（参与人数少，未剔除极端值）</span>
+            </div>
+            <div class="muted mt8" style="font-size:12px;text-align:center">
+              本期参与人数：{{ groupSummary ? groupSummary.participants : 0 }} 人
+            </div>
+          </div>
+          <div class="card">
+            <button class="btn btn-primary" @click="exportReport">📤 导出公会报告</button>
+            <div class="muted" style="font-size:11px;text-align:center;margin-top:6px">
+              报告为自包含 HTML 文件，可用于离线查看和发给公会
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab2：历史调阅 -->
+        <div v-if="tab === 2">
+          <div class="card">
+            <div class="row" style="gap:8px;margin-bottom:10px">
+              <select class="select grow" v-model="histYear">
+                <option value="" disabled>年份</option>
+                <option v-for="y in years" :key="y" :value="y">{{ y }}年</option>
+              </select>
+              <select class="select grow" v-model="histMonth">
+                <option value="" disabled>月份</option>
+                <option v-for="m in months" :key="m.m" :value="m.m">{{ m.m }}月 ({{ m.count }}人)</option>
+              </select>
+            </div>
+            <div class="row" style="justify-content:space-around;margin-bottom:8px">
+              <div style="text-align:center">
+                <div style="font-size:12px;color:var(--c-sub)">你的总分</div>
+                <div style="font-size:22px;font-weight:700;color:var(--c-primary)">{{ fmt1(sumOf(histSelf)) }}</div>
+              </div>
+              <div style="text-align:center">
+                <div style="font-size:12px;color:var(--c-sub)">大家总分</div>
+                <div style="font-size:22px;font-weight:700;color:#F59E0B">{{ fmt1(sumOf(histGroup)) }}</div>
+              </div>
+            </div>
+            <div style="text-align:center">
+              <radar-chart :self="histSelf" :group="histGroup" :show-self="showSelf" :show-group="showGroup"></radar-chart>
+            </div>
+            <div class="muted" style="font-size:11px;text-align:center;margin-top:6px">
+              <span v-if="histGroup && histGroup.trimmed < histGroup.participants">📐 截尾均值</span>
+              <span v-else>📐 算术均值</span>
+            </div>
+            <div class="muted mt8" style="font-size:12px;text-align:center">
+              本期参与人数：{{ histGroup ? histGroup.participants : 0 }} 人
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab3：趋势分析 -->
+        <div v-if="tab === 3">
+          <div class="card">
+            <div class="row" style="gap:6px;margin-bottom:12px;overflow-x:auto">
+              <button v-for="d in DIM_TABS" :key="d.key"
+                :class="['sw-item', { active: trendDim === d.key }]"
+                style="font-size:12px;padding:4px 10px;white-space:nowrap;border:1px solid var(--c-line);background:#fff;color:var(--c-sub);border-radius:999px;cursor:pointer"
+                :style="trendDim === d.key ? { background: 'var(--c-primary)', color: '#fff', borderColor: 'var(--c-primary)' } : {}"
+                @click="trendDim = d.key">{{ d.name }}</button>
+            </div>
+            <div style="text-align:center;overflow:hidden">
+              <svg :width="trendW" :height="trendH" :viewBox="'0 0 ' + trendW + ' ' + trendH" xmlns="http://www.w3.org/2000/svg"
+                style="touch-action:none"
+                @touchstart="onTrendTouchStart" @touchmove="onTrendTouchMove">
+                <line :x1="trendP" :y1="trendH - trendP" :x2="trendW - trendP" :y2="trendH - trendP" stroke="#CBD5E1" stroke-width="1"/>
+                <line :x1="trendP" :y1="trendP" :x2="trendP" :y2="trendH - trendP" stroke="#CBD5E1" stroke-width="1"/>
+                <template v-for="v in [6,12,18,24,30]" :key="v">
+                  <line :x1="trendP" :y1="trendY(v)" :x2="trendW - trendP" :y2="trendY(v)" stroke="#F1F5F9" stroke-width="0.5"/>
+                  <text :x="trendP - 4" :y="trendY(v) + 3" font-size="8" text-anchor="end" fill="#94A3B8">{{ v }}</text>
+                </template>
+                <text v-for="(it, i) in trendView" :key="'xl' + i" :x="trendXs[i]" :y="trendH - trendP + 12" font-size="8" text-anchor="middle" fill="#64748B">{{ fmtMonthShort(it.month) }}</text>
+                <text v-for="(it, i) in trendView" :key="'pc' + i" :x="trendXs[i]" :y="trendH - trendP + 22" font-size="7" text-anchor="middle" fill="#94A3B8">{{ it.group ? it.group.participants : 0 }}人</text>
+                <path v-if="trendGroupPath" :d="trendGroupPath" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="3,2"/>
+                <path v-if="trendSelfPath" :d="trendSelfPath" fill="none" stroke="#2563EB" stroke-width="1.5"/>
+                <template v-for="(it, i) in trendView" :key="'gd' + i">
+                  <circle v-if="trendVal(it.group) != null" :cx="trendXs[i]" :cy="trendY(trendVal(it.group))" r="2" fill="#F59E0B"/>
+                  <text v-if="trendVal(it.group) != null" :x="trendXs[i]" :y="trendY(trendVal(it.group)) - 4" font-size="7" text-anchor="middle" fill="#B45309">{{ fmt1(trendVal(it.group)) }}</text>
+                </template>
+                <template v-for="(it, i) in trendView" :key="'sd' + i">
+                  <circle v-if="trendVal(it.self) != null" :cx="trendXs[i]" :cy="trendY(trendVal(it.self))" r="2" fill="#2563EB"/>
+                  <text v-if="trendVal(it.self) != null" :x="trendXs[i]" :y="trendY(trendVal(it.self)) - 4" font-size="7" text-anchor="middle" fill="#2563EB">{{ fmt1(trendVal(it.self)) }}</text>
+                </template>
+              </svg>
+            </div>
+            <div class="muted" style="font-size:11px;text-align:center;margin-top:6px">
+              📐 团体数据均采用截尾均值（剔除极端值），人数 ≤ 3 时采用算术均值
+            </div>
+            <div class="muted" style="font-size:11px;text-align:center;margin-top:4px">
+              💡 点击上方维度按钮切换 · 左右拖动图表查看更早历史
+            </div>
+          </div>
+        </div>
+      </template>
+    </template>
+
+    <confirm-modal :show="showExport" title="导出公会报告"
+      desc="将导出本公会截至本期的汇总评分数据，<b>不包含任何个人评分</b>。确认导出？"
+      ok-text="确认导出" @close="showExport = false" @ok="doExport"></confirm-modal>
+
+    <tab-bar></tab-bar>
+  </div>
+  `,
+});
+
+// ================== 管理页（验收点2实现）==================
+const ManagePage = defineComponent({
+  components: { TabBar, ConfirmModal },
+  setup() {
+    const router = useRouter();
+    const loading = ref(true);
+    const notCreator = ref(false);
+    const guild = reactive({ id: "", name: "", created_by: "" });
+    const members = ref([]);
+    const kickVotes = ref([]);
+    const showKick = ref(false);
+    const kickTarget = ref(null);
+    const kicking = ref(false);
+
+    async function loadAll() {
+      loading.value = true;
+      try {
+        const sb = getSupabase();
+        const pid = ZB.profileId;
+        // 1. 查自己的 active membership（不 JOIN guilds，避免 RLS 跨表歧义）
+        const { data: mem } = await sb
+          .from("memberships")
+          .select("guild_id, status")
+          .eq("profile_id", pid)
+          .eq("status", "active")
+          .maybeSingle();
+        if (!mem || !mem.guild_id) {
+          notCreator.value = true;
+          loading.value = false;
+          return;
+        }
+        guild.id = mem.guild_id;
+        // 用 RPC 取公会信息（SECURITY DEFINER，绕过 RLS）
+        try {
+          const { data: cr } = await sb.rpc("get_guild_creator", { p_guild_id: guild.id });
+          if (cr && cr.length > 0) {
+            guild.name = cr[0].guild_name || guild.id;
+            guild.created_by = cr[0].created_by || "";
+          } else {
+            guild.name = guild.id;
+          }
+        } catch (_) {
+          guild.name = guild.id;
+        }
+        if (guild.created_by !== pid) {
+          notCreator.value = true;
+          loading.value = false;
+          return;
+        }
+        notCreator.value = false;
+        // 2. 查公会所有成员（不 JOIN profiles，改用单独查询）
+        const { data: mems, error: e1 } = await sb
+          .from("memberships")
+          .select("profile_id, status, joined_at, left_at")
+          .eq("guild_id", guild.id)
+          .order("joined_at", { ascending: true });
+        if (e1) throw e1;
+        // 获取每个成员的昵称
+        const memberList = [];
+        for (const m of (mems || [])) {
+          let nickname = m.profile_id;
+          try {
+            const { data: prof } = await sb
+              .from("profiles")
+              .select("nickname")
+              .eq("id", m.profile_id)
+              .maybeSingle();
+            if (prof && prof.nickname) nickname = prof.nickname;
+          } catch (_) {}
+          memberList.push({
+            profile_id: m.profile_id,
+            nickname,
+            status: m.status,
+            isMe: m.profile_id === pid,
+            isCreator: m.profile_id === guild.created_by,
+          });
+        }
+        members.value = memberList;
+        // 查进行中的踢人投票（不 JOIN profiles，改用单独查询）
+        const { data: kvs, error: e2 } = await sb
+          .from("kick_votes")
+          .select("id, target_id, votes_for, total_members, expires_at, status")
+          .eq("guild_id", guild.id)
+          .eq("status", "active")
+          .order("created_at", { ascending: false });
+        if (e2) throw e2;
+        // 获取每个目标成员的昵称
+        const kvList = [];
+        for (const kv of (kvs || [])) {
+          let target_name = kv.target_id;
+          try {
+            const { data: prof } = await sb
+              .from("profiles")
+              .select("nickname")
+              .eq("id", kv.target_id)
+              .maybeSingle();
+            if (prof && prof.nickname) target_name = prof.nickname;
+          } catch (_) {}
+          kvList.push({
+            id: kv.id,
+            target_id: kv.target_id,
+            target_name,
+            votes_for: kv.votes_for || 0,
+            total_members: kv.total_members || 0,
+            expires_at: kv.expires_at,
+            need: Math.ceil((kv.total_members || 1) * 0.5),
+          });
+        }
+        kickVotes.value = kvList;
+      } catch (e) {
+        console.error(e);
+        showToast("加载失败: " + (e.message || String(e)), "error");
+      } finally {
+        loading.value = false;
+      }
+    }
+
+    function openKick(m) {
+      kickTarget.value = m;
+      showKick.value = true;
+    }
+
+    async function doKick() {
+      if (!kickTarget.value) return;
+      kicking.value = true;
+      try {
+        const sb = getSupabase();
+        const { data, error } = await sb.rpc("create_kick_vote", {
+          p_guild_id: guild.id,
+          p_target_id: kickTarget.value.profile_id,
+          p_initiator_id: ZB.profileId,
+        });
+        if (error) throw error;
+        if (!data || !data.length || !data[0].success) {
+          showToast(data && data[0] ? data[0].err_msg : "发起失败", "error");
+        } else {
+          showToast("已发起踢人投票", "success");
+          showKick.value = false;
+          await sleep(300);
+          await loadAll();
+        }
+      } catch (e) {
+        showToast("操作失败: " + (e.message || String(e)), "error");
+      } finally {
+        kicking.value = false;
+      }
+    }
+
+    let timer = null;
+    onMounted(() => {
+      loadAll();
+      timer = setInterval(() => { if (!notCreator.value) loadAll(); }, 10000);
+    });
+    onBeforeUnmount(() => { if (timer) clearInterval(timer); });
+
+    const activeCount = computed(() => members.value.filter(m => m.status === "active").length);
+
+    function statusBadge(s) {
+      if (s === "active") return { cls: "badge-green", txt: "在籍" };
+      if (s === "left") return { cls: "badge-gray", txt: "已退会" };
+      if (s === "kicked") return { cls: "badge-red", txt: "被踢" };
+      return { cls: "badge-gray", txt: s };
+    }
+
+    function kickPct(kv) {
+      return Math.min(100, Math.round((kv.votes_for / Math.max(kv.need, 1)) * 100));
+    }
+
+    return {
+      ZB, loading, notCreator, guild, members, kickVotes,
+      showKick, kickTarget, kicking,
+      openKick, doKick,
+      goGuild: () => router.push("/guild"),
+      fmtCountdown,
+      activeCount, statusBadge, kickPct,
+    };
+  },
+  template: `
+  <div class="page-wrap">
+    <div v-if="loading" style="padding:20px 0">
+      <div class="skeleton" style="height:64px;margin-bottom:14px"></div>
+      <div class="skeleton" style="height:100px;margin-bottom:14px"></div>
+      <div class="skeleton" style="height:80px"></div>
+    </div>
+
+    <template v-else>
+      <div v-if="notCreator" class="placeholder">
+        <div class="ic">🔒</div>
+        <div class="t">仅公会创建者可访问</div>
+        <div class="s">该页面只对当前公会管理权持有者开放</div>
+        <button class="btn btn-outline mt12" @click="goGuild">返回公会</button>
+      </div>
+
+      <template v-else>
+        <!-- 区块B：踢人投票进度（如有进行中） -->
+        <div v-if="kickVotes.length" class="card">
+          <div class="card-title">进行中的踢人投票</div>
+          <div v-for="kv in kickVotes" :key="kv.id" class="mgmt-section">
+            <div class="row" style="justify-content:space-between">
+              <div>
+                <div style="font-weight:600">{{ kv.target_name }}</div>
+                <div class="muted" style="font-size:12px">{{ fmtCountdown(kv.expires_at) }}</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:12px;color:var(--c-sub)">赞成 / 需求</div>
+                <div style="font-size:16px;font-weight:600">{{ kv.votes_for }} / {{ kv.need }}</div>
+              </div>
+            </div>
+            <div class="progress mt8">
+              <div class="for" :style="{ width: kickPct(kv) + '%' }"></div>
+            </div>
+            <div class="muted" style="font-size:11px;text-align:right">50% 阈值线</div>
+          </div>
+        </div>
+
+        <!-- 区块A：成员列表 -->
+        <div class="card">
+          <div class="card-title">👥 公会成员（共 {{ activeCount }} 人在籍）</div>
+          <div v-for="m in members" :key="m.profile_id" class="member-row">
+            <div class="mr-avatar">{{ m.nickname.charAt(0) }}</div>
+            <div class="grow">
+              <div class="mr-name">
+                {{ m.nickname }}
+                <span v-if="m.isMe" class="badge badge-blue" style="margin-left:4px">我</span>
+                <span v-if="m.isCreator" class="badge badge-orange" style="margin-left:4px">创建者</span>
+              </div>
+              <div class="mr-id">{{ m.profile_id }}</div>
+            </div>
+            <span :class="['badge', statusBadge(m.status).cls, 'mr-badge']">{{ statusBadge(m.status).txt }}</span>
+            <button v-if="m.status === 'active' && !m.isMe && !m.isCreator"
+              class="btn-ghost" style="color:var(--c-danger)" @click="openKick(m)">踢人</button>
+          </div>
+        </div>
+      </template>
+    </template>
+
+    <confirm-modal :show="showKick" title="发起踢人投票"
+      :desc="'确认发起对 <b>' + (kickTarget ? kickTarget.nickname : '') + '</b> 的踢人投票？<br>需达到公会人数50%方可通过。'"
+      ok-text="发起投票" danger-ok
+      @close="showKick = false" @ok="doKick"></confirm-modal>
+
+    <tab-bar></tab-bar>
+  </div>
+  `,
+});
+
+// ================== 路由与守卫 ==================
+const routes = [
+  { path: "/", redirect: "/login" },
+  { path: "/login", component: LoginPage, meta: { noAuth: true } },
+  { path: "/guild", component: GuildPage },
+  { path: "/evaluate", component: EvaluatePage },
+  { path: "/dashboard", component: DashboardPage },
+  { path: "/manage", component: ManagePage },
+  { path: "/:pathMatch(.*)*", redirect: "/login" },
+];
+const router = createRouter({
+  history: createWebHashHistory(),
+  routes,
+});
+router.beforeEach((to) => {
+  // 未登录
+  if (!ZB.isLoggedIn && !to.meta.noAuth) {
+    return { path: "/login", query: to.fullPath === "/login" ? {} : { redirect: to.fullPath } };
+  }
+  // 已登录访问 login → 去公会
+  if (ZB.isLoggedIn && to.path === "/login") {
+    return { path: "/guild" };
+  }
+});
+router.afterEach(() => { window.scrollTo(0, 0); });
+
+// ================== 根 App ==================
+const App = defineComponent({
+  setup() {
+    return { ZB };
+  },
+  template: `
+  <div>
+    <!-- Toast -->
+    <div class="toast-wrap">
+      <div v-for="t in ZB.toasts" :key="t.id" class="toast" :class="t.type">{{ t.msg }}</div>
+    </div>
+    <router-view v-slot="{ Component }">
+      <component :is="Component" />
+    </router-view>
+  </div>
+  `,
+});
+
+// 启动
+createApp(App)
+  .use(router)
+  .mount("#app");
+
+</script>
+</body>
+</html>
