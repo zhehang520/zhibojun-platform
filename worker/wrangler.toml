@@ -1,0 +1,7 @@
+name = "zhibojun-keepalive"
+main = "supabase-keepalive.js"
+compatibility_date = "2024-09-01"
+
+# 每周三 10:00 UTC（北京时间 18:00）触发一次
+[triggers]
+crons = ["0 10 * * 3"]
