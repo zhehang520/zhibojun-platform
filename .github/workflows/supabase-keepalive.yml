@@ -1,0 +1,44 @@
+name: Supabase Keepalive
+
+on:
+  schedule:
+    # 每周三 10:00 UTC（北京时间 18:00）运行，防止 7 天无活动导致 Supabase 休眠
+    - cron: "0 10 * * 3"
+  workflow_dispatch:
+
+jobs:
+  keepalive:
+    name: Ping Supabase
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Send heartbeat
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Missing SUPABASE_URL or SUPABASE_ANON_KEY secret"
+            exit 1
+          fi
+
+          echo "==> Pinging Supabase..."
+          HTTP_CODE=$(curl -s -o /tmp/resp.json -w "%{http_code}" \
+            -X GET \
+            "$SUPABASE_URL/rest/v1/profiles?select=id&limit=0" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            -H "Prefer: count=exact,head=true")
+
+          echo "HTTP status: $HTTP_CODE"
+          echo "Response body:"
+          cat /tmp/resp.json || true
+
+          if [ "$HTTP_CODE" != "200" ]; then
+            echo "::error::Supabase ping failed with status $HTTP_CODE"
+            exit 1
+          fi
+
+          echo "✅ Supabase keepalive OK ($HTTP_CODE)"
