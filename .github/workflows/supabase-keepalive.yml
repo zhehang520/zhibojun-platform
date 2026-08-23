@@ -24,21 +24,34 @@ jobs:
             exit 1
           fi
 
-          echo "==> Pinging Supabase..."
-          HTTP_CODE=$(curl -s -o /tmp/resp.json -w "%{http_code}" \
-            -X GET \
+          echo "==> Resolving hostname..."
+          curl -sSL --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 30 \
+            -o /tmp/resp.json -w "\nHTTP_STATUS:%{http_code}\nCURL_EXIT:%{exitcode}\n" \
             "$SUPABASE_URL/rest/v1/profiles?select=id&limit=0" \
             -H "apikey: $SUPABASE_ANON_KEY" \
             -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
-            -H "Prefer: count=exact,head=true")
+            -H "Prefer: count=exact" \
+            > /tmp/out.txt 2>&1 || true
 
-          echo "HTTP status: $HTTP_CODE"
-          echo "Response body:"
+          cat /tmp/out.txt
+          echo "--- response body ---"
           cat /tmp/resp.json || true
 
-          if [ "$HTTP_CODE" != "200" ]; then
-            echo "::error::Supabase ping failed with status $HTTP_CODE"
+          HTTP_CODE=$(grep '^HTTP_STATUS:' /tmp/out.txt | awk -F: '{print $2}')
+          CURL_EXIT=$(grep '^CURL_EXIT:' /tmp/out.txt | awk -F: '{print $2}')
+
+          echo "--- summary ---"
+          echo "curl exit code: $CURL_EXIT"
+          echo "http status:     $HTTP_CODE"
+
+          if [ "$CURL_EXIT" != "0" ]; then
+            echo "::error::curl failed with exit code $CURL_EXIT (DNS/network error)"
             exit 1
           fi
 
-          echo "✅ Supabase keepalive OK ($HTTP_CODE)"
+          if [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "206" ] || [ "$HTTP_CODE" = "304" ]; then
+            echo "✅ Supabase keepalive OK (HTTP $HTTP_CODE)"
+          else
+            echo "::error::Supabase ping returned unexpected HTTP status $HTTP_CODE"
+            exit 1
+          fi
