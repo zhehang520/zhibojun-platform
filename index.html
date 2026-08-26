@@ -282,17 +282,52 @@ a{color:#2563EB;text-decoration:none}
 .member-row .mr-badge{margin-left:auto}
 </style>
 
-<!-- Vue 3 (Global build) -->
-<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-<!-- Vue Router 4 (Global build) -->
-<script src="https://unpkg.com/vue-router@4/dist/vue-router.global.prod.js"></script>
-<!-- Supabase JS SDK v2 (iife global) -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Vue 3 (Global build) — 国内可用 CDN + 多重兜底 -->
+<script src="https://cdn.jsdelivr.net/npm/vue@3.4.27/dist/vue.global.prod.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.27/vue.global.prod.js';"></script>
+<!-- Vue Router 4 (Global build) — 国内可用 CDN + 多重兜底 -->
+<script src="https://cdn.jsdelivr.net/npm/vue-router@4.3.2/dist/vue-router.global.prod.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/vue-router/4.3.2/vue-router.global.prod.js';"></script>
+<!-- Supabase JS SDK v2 (iife global) — 国内可用 CDN + 多重兜底 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js';"></script>
+
+<!-- 关键 JS 全部加载完成后再启动应用，防止其中某个 CDN 加载失败导致白屏 -->
+<script>
+(function waitForDeps() {
+  var checks = 0;
+  function ok() {
+    return typeof Vue !== 'undefined' && typeof VueRouter !== 'undefined' && typeof supabase !== 'undefined';
+  }
+  function go() {
+    if (ok()) {
+      // 启动原有 <script> 里的初始化逻辑（通过派发自定义事件或直接等待）
+      window.__zbjDepsReady = true;
+      window.dispatchEvent(new Event('zbj-deps-ready'));
+      return;
+    }
+    checks++;
+    if (checks > 200) {
+      // 10 秒仍加载失败，给出错误提示
+      document.getElementById('app').innerHTML =
+        '<div style="padding:40px;text-align:center;font-family:system-ui"><h2>资源加载失败</h2>' +
+        '<p>依赖脚本未能加载成功，请检查网络或稍后重试。</p>' +
+        '<p>若使用公司/校园网络，建议切换到手机热点或普通 Wi-Fi 再试。</p></div>';
+      return;
+    }
+    setTimeout(go, 50);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', go);
+  } else {
+    go();
+  }
+})();
+</script>
 </head>
 <body>
 <div id="app"></div>
 
 <script>
+(function zbjBootstrap() {
+  function run() {
 /* =========================================================
    植播君 · 全部前端逻辑（单文件，Vue3 + VueRouter4 + Supabase v2）
    验收点 1：登录/注册 + 公会3场景 + 路由骨架 + 底部导航
@@ -2912,6 +2947,12 @@ createApp(App)
   .use(router)
   .mount("#app");
 
+  } // end of run()
+
+  // 依赖已经就绪就立即执行，否则等就绪事件
+  if (window.__zbjDepsReady) run();
+  else window.addEventListener('zbj-deps-ready', run);
+})();
 </script>
 </body>
 </html>
