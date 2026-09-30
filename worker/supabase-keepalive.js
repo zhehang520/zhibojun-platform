@@ -1,5 +1,5 @@
-// Supabase 保活 Worker（增强版）
-// 由 Cloudflare Cron Trigger 每 3 天自动触发，通过向 Supabase 发起两个独立入口的有效请求，
+// Supabase 保活 Worker（写入版）
+// 由 Cloudflare Cron Trigger 每天自动触发，通过向 Supabase 执行真实数据库写入，
 // 确保项目被统计为有效活动，防止 Free 项目因 7 天无活动被暂停。
 // 也可通过 HTTP GET / 手动触发测试。
 
@@ -7,7 +7,25 @@
 async function ping(env) {
   const results = {};
 
-  // 1) REST API 读 profiles 表（PostgREST 入口）
+  // 1) 数据库写入（关键！真实 INSERT 才会被 Supabase 计入活动）
+  try {
+    const url = `${env.SUPABASE_URL}/rest/v1/keepalive`;
+    const resp = await fetch(url, {
+      method: "POST",
+      headers: {
+        apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+        Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({ source: "cloudflare-worker-cron" }),
+    });
+    results.db_insert = { status: resp.status, ok: resp.ok };
+  } catch (err) {
+    results.db_insert = { status: 0, ok: false, error: err.message };
+  }
+
+  // 2) REST API 读 profiles 表（辅助验证 PostgREST 正常）
   try {
     const url = `${env.SUPABASE_URL}/rest/v1/profiles?select=id&limit=1`;
     const resp = await fetch(url, {
@@ -23,7 +41,7 @@ async function ping(env) {
     results.read_profiles = { status: 0, ok: false, error: err.message };
   }
 
-  // 2) Auth API 健康检查（GoTrue 入口，独立于 PostgREST）
+  // 3) Auth API 健康检查（辅助验证 GoTrue 正常）
   try {
     const url = `${env.SUPABASE_URL}/auth/v1/settings`;
     const resp = await fetch(url, {
@@ -37,9 +55,10 @@ async function ping(env) {
     results.auth_settings = { status: 0, ok: false, error: err.message };
   }
 
-  const anyOk = Object.values(results).some((r) => r && r.ok);
+  // 只要数据库写入成功，就算保活成功
+  const dbOk = results.db_insert && results.db_insert.ok;
   return {
-    ok: anyOk,
+    ok: dbOk,
     at: new Date().toISOString(),
     results,
   };
@@ -56,7 +75,7 @@ export default {
     );
     if (!result.ok) {
       console.error(
-        `keepalive ALL steps failed! full result: ${JSON.stringify(result)}`
+        `keepalive DB INSERT failed! full result: ${JSON.stringify(result)}`
       );
     }
   },
@@ -66,8 +85,8 @@ export default {
     const result = await ping(env);
     result.latency_ms = Date.now() - start;
     result.cron_triggers = [
-      "每 3 天 UTC 10:00 触发（7 天窗口内至少 2 次心跳）",
-      "Cron: 0 10 */3 * *",
+      "每天 UTC 10:00 触发（北京时间 18:00）",
+      "Cron: 0 10 * * *",
     ];
     const body = JSON.stringify(result, null, 2);
     return new Response(body, {
