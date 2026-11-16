@@ -98,9 +98,57 @@ async function serveAssetOrSpa(request, env) {
   return resp;
 }
 
+// ---------- Supabase 同源反向代理 ----------
+// 前端不再直连 *.supabase.co（国内网络常被阻断，报 "Failed to fetch"），
+// 改为访问本站 /sb/* ，由 Worker 转发到 Supabase。
+const SUPABASE_ORIGIN = "https://nfrywmzignqrooftuaol.supabase.co";
+
+async function proxyToSupabase(request, url) {
+  const restPath = url.pathname.replace(/^\/sb/, "");
+  const target = SUPABASE_ORIGIN + restPath + url.search;
+
+  const headers = new Headers(request.headers);
+  headers.delete("host");
+  headers.delete("cf-connecting-ip");
+  headers.delete("cf-ray");
+  headers.delete("cf-ipcountry");
+
+  const init = {
+    method: request.method,
+    headers,
+    redirect: "manual",
+  };
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    init.body = await request.arrayBuffer();
+  }
+
+  const resp = await fetch(target, init);
+  const respHeaders = new Headers(resp.headers);
+  respHeaders.delete("content-encoding");
+  respHeaders.delete("content-length");
+
+  return new Response(resp.body, {
+    status: resp.status,
+    statusText: resp.statusText,
+    headers: respHeaders,
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // 0) /sb/*  —— Supabase 同源代理入口
+    if (url.pathname === "/sb" || url.pathname.startsWith("/sb/")) {
+      try {
+        return await proxyToSupabase(request, url);
+      } catch (err) {
+        return new Response(
+          JSON.stringify({ error: "Supabase proxy failed", detail: err.message }, null, 2),
+          { status: 502, headers: { "Content-Type": "application/json; charset=utf-8" } }
+        );
+      }
+    }
 
     // 1) /api/ping  —— 保活验证 HTTP 入口
     if (url.pathname === "/api/ping" || url.pathname === "/api/ping/") {

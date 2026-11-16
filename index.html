@@ -337,7 +337,9 @@ const { createApp, ref, reactive, computed, onMounted, onBeforeUnmount, watch, n
 const { createRouter, createWebHashHistory, useRouter, useRoute, RouterView, RouterLink, NavigationFailureType } = VueRouter;
 
 // ================== 常量配置（请按项目实际值检查）==================
-const SUPABASE_URL = "https://nfrywmzignqrooftuaol.supabase.co";
+// Supabase 走本站同源代理（/sb/*），由 _worker.js 转发到 Supabase。
+// 原因：国内网络直连 *.supabase.co 常被阻断，浏览器报 "Failed to fetch"。
+const SUPABASE_URL = `${window.location.origin}/sb`;
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5mcnl3bXppZ25xcm9vZnR1YW9sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYwMDY1MDIsImV4cCI6MjEwMTU4MjUwMn0.jBnyywcLK4EADNN-cZqiPi7RZ5HJb6-x66W3y5Pyuuo";
 const GLOBAL_SALT = "zhibojun_v1_ye_protect_seedlings_2026"; // 与 profiles.password_hash 口径一致：SHA256(GLOBAL_SALT + profile_id + raw_pwd)
 const ID_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";      // 8位ID，去除 0/O/1/I/L
